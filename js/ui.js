@@ -208,11 +208,28 @@ modalRoot.addEventListener('click', (e) => {
 // INITIALIZATION & NAVIGATION
 // ============================================================================
 
+const headerThemeToggleBtn = document.getElementById('header-theme-toggle');
+
 function applyTheme(themeName) {
   const normalized = themeName === 'light' ? 'light' : 'dark';
   state.theme = normalized;
   document.documentElement.setAttribute('data-theme', normalized);
   saveRuntimeSettings({ theme: normalized });
+
+  if (headerThemeToggleBtn) {
+    headerThemeToggleBtn.textContent = normalized === 'dark' ? 'โหมดเข้ม' : 'โหมดสว่าง';
+    headerThemeToggleBtn.setAttribute(
+      'title',
+      normalized === 'dark' ? 'สลับเป็นโหมดสว่าง ชมพู–ฟ้า' : 'สลับเป็นโหมดเข้ม ชมพู–ฟ้า'
+    );
+    headerThemeToggleBtn.setAttribute('aria-pressed', normalized === 'dark' ? 'true' : 'false');
+  }
+}
+
+if (headerThemeToggleBtn) {
+  headerThemeToggleBtn.addEventListener('click', () => {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+  });
 }
 
 async function refreshDataStores() {
@@ -770,26 +787,12 @@ function renderSetupView() {
           ฝึกทำข้อสอบจับเวลาจริงพร้อมระบบคุมจังหวะรายพาร์ท คำนวณคะแนนถ่วงน้ำหนัก T-Score วิเคราะห์เวลาต่อข้อ และซิงค์ผลสอบเข้า Google Sheets
         </p>
       </div>
-      <div class="page-header-right">
-        <div class="segmented" role="group" aria-label="สลับโหมดสีธีมชมพู-ฟ้า">
-          <button
-            type="button"
-            class="segmented-btn ${state.theme === 'dark' ? 'is-active' : ''}"
-            data-set-theme="dark"
-          >โหมดเข้ม ชมพู–ฟ้า</button>
-          <button
-            type="button"
-            class="segmented-btn ${state.theme === 'light' ? 'is-active' : ''}"
-            data-set-theme="light"
-          >โหมดสว่าง ชมพู–ฟ้า</button>
-        </div>
-        <div class="meta-line">
-          <span>แหล่งข้อสอบ: ${escapeHtml(state.questionBankSource)}</span>
-          <span class="meta-sep">·</span>
-          <span class="tabular-nums">${state.questionBank.length} ข้อพร้อมสอบ</span>
-          <span class="meta-sep">·</span>
-          <span class="tabular-nums">คลังข้อผิด ${state.mistakeBankIds.length} ข้อ</span>
-        </div>
+      <div class="meta-line">
+        <span>แหล่งข้อสอบ: ${escapeHtml(state.questionBankSource)}</span>
+        <span class="meta-sep">·</span>
+        <span class="tabular-nums">${state.questionBank.length} ข้อพร้อมสอบ</span>
+        <span class="meta-sep">·</span>
+        <span class="tabular-nums">คลังข้อผิด ${state.mistakeBankIds.length} ข้อ</span>
       </div>
     </div>
 
@@ -902,13 +905,6 @@ function renderSetupView() {
   `;
 
   // Bind Setup Interactions
-  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyTheme(btn.getAttribute('data-set-theme'));
-      renderSetupView();
-    });
-  });
-
   document.getElementById('btn-resume-exam')?.addEventListener('click', () => {
     if (savedSnapshot) startExamSession(savedSnapshot);
   });

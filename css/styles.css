@@ -282,7 +282,23 @@ p {
 }
 
 .header-cta-zone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   flex-shrink: 0;
+}
+
+.theme-toggle-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  border-color: var(--sky-border);
+  background: var(--grad-selected-bg);
+  color: var(--ink-primary);
+}
+
+.theme-toggle-btn:hover:not(:disabled) {
+  border-color: var(--accent-border);
 }
 
 /* ============================================================================
