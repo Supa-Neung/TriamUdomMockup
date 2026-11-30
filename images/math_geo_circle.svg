@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" width="460" height="280" role="img" aria-label="แผนภาพเรขาคณิตวงกลมที่มีคอร์ด AB และ CD ตัดกันที่จุด P">
+  <rect width="460" height="280" fill="#F8FAFC" rx="8"/>
+  <g stroke="#CBD5E1" stroke-width="0.75" opacity="0.5">
+    <line x1="0" y1="70" x2="460" y2="70"/>
+    <line x1="0" y1="140" x2="460" y2="140"/>
+    <line x1="0" y1="210" x2="460" y2="210"/>
+    <line x1="115" y1="0" x2="115" y2="280"/>
+    <line x1="230" y1="0" x2="230" y2="280"/>
+    <line x1="345" y1="0" x2="345" y2="280"/>
+  </g>
+  <!-- Main Circle centered at (220, 140) radius 96 -->
+  <circle cx="220" cy="140" r="96" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <!-- Center point O -->
+  <circle cx="220" cy="140" r="3" fill="#64748B"/>
+  <text x="227" y="136" font-family="IBM Plex Sans Thai, sans-serif" font-size="13" fill="#64748B" font-weight="600">O</text>
+
+  <!-- Chord AB: A(128, 112) to B(311, 170) -->
+  <line x1="128" y1="112" x2="311" y2="170" stroke="#881337" stroke-width="2.4"/>
+  <!-- Chord CD: C(180, 53) to D(234, 235) -->
+  <line x1="180" y1="53" x2="234" y2="235" stroke="#0369A1" stroke-width="2.4"/>
+
+  <!-- Auxiliary dashed segments AC and BD -->
+  <line x1="128" y1="112" x2="180" y2="53" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <line x1="234" y1="235" x2="311" y2="170" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4 4"/>
+
+  <!-- Intersection P approx (205, 136) -->
+  <circle cx="205" cy="136" r="4.5" fill="#0F172A"/>
+  <circle cx="128" cy="112" r="4" fill="#881337"/>
+  <circle cx="311" cy="170" r="4" fill="#881337"/>
+  <circle cx="180" cy="53" r="4" fill="#0369A1"/>
+  <circle cx="234" cy="235" r="4" fill="#0369A1"/>
+
+  <!-- Vertex Labels -->
+  <text x="108" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#0F172A">A</text>
+  <text x="320" y="176" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#0F172A">B</text>
+  <text x="174" y="42" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#0F172A">C</text>
+  <text x="234" y="255" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#0F172A">D</text>
+  <text x="188" y="154" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0F172A">P</text>
+
+  <!-- Length annotations -->
+  <text x="150" y="116" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#881337">6</text>
+  <text x="256" y="149" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#881337">10</text>
+  <text x="197" y="96" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0369A1">4</text>
+  <text x="226" y="196" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0369A1">x</text>
+
+  <!-- Legend box -->
+  <rect x="348" y="20" width="96" height="86" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="360" y="40" font-family="IBM Plex Sans Thai, sans-serif" font-size="12" font-weight="600" fill="#334155">ข้อมูลจากรูป</text>
+  <text x="360" y="58" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#475569">PA = 6</text>
+  <text x="360" y="74" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#475569">PB = 10</text>
+  <text x="360" y="90" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#475569">PC = 4, PD = x</text>
+</svg>

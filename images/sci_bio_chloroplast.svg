@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 265" width="480" height="265" role="img" aria-label="แผนภาพโครงสร้างคลอโรพลาสต์แสดงบริเวณ X (ไทลาคอยด์/กรานัม) และบริเวณ Y (สโตรมา)">
+  <rect width="480" height="265" fill="#F8FAFC" rx="8"/>
+  <!-- Outer membrane -->
+  <ellipse cx="235" cy="130" rx="166" ry="86" fill="#ECFDF5" stroke="#065F46" stroke-width="2.6"/>
+  <!-- Inner membrane -->
+  <ellipse cx="235" cy="130" rx="154" ry="75" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 3"/>
+
+  <!-- Stroma subtle tint -->
+  <ellipse cx="235" cy="130" rx="152" ry="73" fill="#F0FDF4" opacity="0.75"/>
+
+  <!-- Grana stack 1 -->
+  <g fill="#059669" stroke="#064E3B" stroke-width="1.2">
+    <rect x="132" y="96" width="46" height="11" rx="5"/>
+    <rect x="132" y="110" width="46" height="11" rx="5"/>
+    <rect x="132" y="124" width="46" height="11" rx="5"/>
+    <rect x="132" y="138" width="46" height="11" rx="5"/>
+    <rect x="132" y="152" width="46" height="11" rx="5"/>
+  </g>
+
+  <!-- Grana stack 2 -->
+  <g fill="#059669" stroke="#064E3B" stroke-width="1.2">
+    <rect x="214" y="104" width="46" height="11" rx="5"/>
+    <rect x="214" y="118" width="46" height="11" rx="5"/>
+    <rect x="214" y="132" width="46" height="11" rx="5"/>
+    <rect x="214" y="146" width="46" height="11" rx="5"/>
+  </g>
+
+  <!-- Grana stack 3 -->
+  <g fill="#059669" stroke="#064E3B" stroke-width="1.2">
+    <rect x="296" y="98" width="46" height="11" rx="5"/>
+    <rect x="296" y="112" width="46" height="11" rx="5"/>
+    <rect x="296" y="126" width="46" height="11" rx="5"/>
+    <rect x="296" y="140" width="46" height="11" rx="5"/>
+  </g>
+
+  <!-- Stroma lamellae connectors -->
+  <line x1="178" y1="115" x2="214" y2="115" stroke="#047857" stroke-width="3"/>
+  <line x1="178" y1="143" x2="214" y2="138" stroke="#047857" stroke-width="3"/>
+  <line x1="260" y1="123" x2="296" y2="117" stroke="#047857" stroke-width="3"/>
+  <line x1="260" y1="149" x2="296" y2="145" stroke="#047857" stroke-width="3"/>
+
+  <!-- Callout X (Thylakoid / Grana) -->
+  <line x1="155" y1="96" x2="118" y2="38" stroke="#881337" stroke-width="1.8"/>
+  <circle cx="155" cy="96" r="3.5" fill="#881337"/>
+  <rect x="44" y="18" width="90" height="28" rx="6" fill="#FFFFFF" stroke="#881337" stroke-width="1.5"/>
+  <text x="58" y="36" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#881337">บริเวณ X</text>
+
+  <!-- Callout Y (Stroma) -->
+  <line x1="274" y1="172" x2="344" y2="212" stroke="#0369A1" stroke-width="1.8"/>
+  <circle cx="274" cy="172" r="3.5" fill="#0369A1"/>
+  <rect x="344" y="198" width="92" height="28" rx="6" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5"/>
+  <text x="358" y="216" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0369A1">บริเวณ Y</text>
+
+  <text x="116" y="248" font-family="IBM Plex Sans Thai, sans-serif" font-size="12" fill="#475569">รูปประกอบข้อสอบชีววิทยา: โครงสร้างตัดขวางของคลอโรพลาสต์</text>
+</svg>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triam Udom Sci-Math Mockup Test</title>
+    <meta
+      name="description"
+      content="เว็บแอปจำลองการสอบเข้าโรงเรียนเตรียมอุดมศึกษา แผนวิทยาศาสตร์–คณิตศาสตร์ พร้อมระบบจับเวลารายพาร์ท วิเคราะห์ T-Score และเชื่อมต่อ Google Sheets ผ่าน Apps Script"
+    />
+    <meta property="og:title" content="Triam Udom Sci-Math Mockup Test" />
+    <meta
+      property="og:description"
+      content="เว็บแอปจำลองการสอบเข้าโรงเรียนเตรียมอุดมศึกษา แผนวิทยาศาสตร์–คณิตศาสตร์ พร้อมระบบจับเวลารายพาร์ท วิเคราะห์ T-Score และเชื่อมต่อ Google Sheets ผ่าน Apps Script"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: IBM Plex Sans Thai + Plus Jakarta Sans + IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX for Math & Science Formulas -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <!-- Top Bar: Strictly 3 Zones (Wordmark — Nav Links — Primary CTA) -->
+    <header id="site-header" class="site-header">
+      <div class="header-inner">
+        <a href="#setup" class="brand-wordmark" data-nav="setup">
+          Triam Udom Sci-Math Mock
+        </a>
+
+        <nav class="main-nav" aria-label="เมนูหลัก">
+          <a href="#setup" class="nav-link is-active" data-nav="setup">จัดชุดสอบ</a>
+          <a href="#results" class="nav-link" data-nav="results">ผลวิเคราะห์</a>
+          <a href="#history" class="nav-link" data-nav="history">คลังข้อผิดและประวัติ</a>
+          <a href="#sheets" class="nav-link" data-nav="sheets">Google Sheets</a>
+        </nav>
+
+        <div class="header-cta-zone">
+          <button type="button" id="header-primary-cta" class="btn btn-primary">
+            เริ่มทำข้อสอบ
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Application Viewport -->
+    <main id="app-root" class="app-root" aria-live="polite"></main>
+
+    <!-- Global Toast Notification Region -->
+    <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+    <!-- Reusable Modal Container (Confirm Submit, Image Zoom, etc.) -->
+    <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+    <script type="module" src="./js/ui.js"></script>
+  </body>
+</html>

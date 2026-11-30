@@ -1,0 +1,6 @@
+{
+  "name": "Triam Udom Sci-Math Mockup Test",
+  "description": "เว็บแอปจำลองการสอบเข้าโรงเรียนเตรียมอุดมศึกษา แผนวิทยาศาสตร์–คณิตศาสตร์ พร้อมระบบจับเวลารายพาร์ท วิเคราะห์ T-Score และเชื่อมต่อ Google Sheets ผ่าน Apps Script",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
