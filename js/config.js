@@ -5,8 +5,8 @@
  */
 
 export const DEFAULT_CONFIG = {
-  // Replace with your deployed Google Apps Script Web App URL (ends with /exec)
-  GAS_URL: '',
+  // Deployed Google Apps Script Web App URL (ends with /exec)
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbxjMHwAuDGIVuYXCnU3Otr6vZ6W6hB5nT0miHy8PKllOU0NKOzrEi7pK7RDVbnClROy/exec',
   // Shared secret token verified inside gas/Code.gs doPost()
   API_TOKEN: 'TRIAM_MOCK_SECRET_2026',
 
@@ -188,7 +188,9 @@ export function getRuntimeConfig() {
 
   return {
     ...DEFAULT_CONFIG,
-    GAS_URL: typeof saved.GAS_URL === 'string' ? saved.GAS_URL.trim() : DEFAULT_CONFIG.GAS_URL,
+    GAS_URL: typeof saved.GAS_URL === 'string' && saved.GAS_URL.trim()
+      ? saved.GAS_URL.trim()
+      : DEFAULT_CONFIG.GAS_URL,
     API_TOKEN: typeof saved.API_TOKEN === 'string' && saved.API_TOKEN.trim()
       ? saved.API_TOKEN.trim()
       : DEFAULT_CONFIG.API_TOKEN,
