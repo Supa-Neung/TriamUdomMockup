@@ -160,67 +160,6 @@ function doPost(e) {
     }
 
     var action = body.action || 'saveResult';
-
-    if (action === 'saveQuestions') {
-      var list = Array.isArray(body.questions) ? body.questions : [];
-      if (list.length === 0) {
-        return jsonResponse_({ ok: false, error: 'No questions provided to save' });
-      }
-
-      var qss = SpreadsheetApp.getActiveSpreadsheet();
-      var qSheet = ensureSheetWithHeaders_(qss, CONFIG.SHEET_QUESTIONS, HEADERS.Questions);
-      var existingIds = getExistingIdsMap_(qSheet);
-
-      var rowsToAppend = [];
-      var skippedCount = 0;
-
-      for (var qIdx = 0; qIdx < list.length; qIdx++) {
-        var q = list[qIdx];
-        if (!q || !q.id || !q.question_text) continue;
-        var qId = String(q.id).trim();
-        if (existingIds[qId]) {
-          skippedCount++;
-          continue;
-        }
-        existingIds[qId] = true;
-        var ch = q.choices || {};
-        rowsToAppend.push([
-          qId,
-          String(q.subject || 'math').trim().toLowerCase(),
-          String(q.sub_topic || 'general').trim(),
-          String(q.sub_topic_label || q.sub_topic || 'ทั่วไป').trim(),
-          String(q.passage_group || '').trim(),
-          String(q.passage_text || ''),
-          String(q.question_text || ''),
-          String(q.image || '').trim(),
-          String(ch.A || ''),
-          String(ch.B || ''),
-          String(ch.C || ''),
-          String(ch.D || ''),
-          String(ch.E || ''),
-          String(q.answer || 'A').trim().toUpperCase(),
-          String(q.explanation || ''),
-          String(q.difficulty || 'medium').trim(),
-          Number(q.expected_seconds) || 90,
-          true
-        ]);
-      }
-
-      if (rowsToAppend.length > 0) {
-        qSheet
-          .getRange(qSheet.getLastRow() + 1, 1, rowsToAppend.length, HEADERS.Questions.length)
-          .setValues(rowsToAppend);
-      }
-
-      return jsonResponse_({
-        ok: true,
-        status: 'Saved',
-        insertedCount: rowsToAppend.length,
-        skippedCount: skippedCount,
-        savedAt: new Date().toISOString()
-      });
-    }
-
     if (action !== 'saveResult') {
       return jsonResponse_({ ok: false, error: 'Unsupported action: ' + action });
     }
@@ -476,18 +415,6 @@ function isDuplicateAttemptId_(sheet, attemptId) {
     if (String(colA[i][0]).trim() === attemptId) return true;
   }
   return false;
-}
-
-function getExistingIdsMap_(sheet) {
-  var map = {};
-  var lastRow = sheet.getLastRow();
-  if (lastRow < 2) return map;
-  var colA = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
-  for (var i = 0; i < colA.length; i++) {
-    var id = String(colA[i][0]).trim();
-    if (id) map[id] = true;
-  }
-  return map;
 }
 
 function constantTimeEquals_(a, b) {

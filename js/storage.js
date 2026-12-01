@@ -5,7 +5,7 @@
  * Question History (for Careless Regression analysis), GAS Sync, and JSON Backup.
  */
 
-import { DEFAULT_CONFIG, getRuntimeConfig, saveRuntimeSettings } from './config.js';
+import { DEFAULT_CONFIG, getRuntimeConfig } from './config.js';
 import { MOCK_QUESTIONS } from './mockData.js';
 
 const DB_NAME = 'TriamUdomMockDB_v1';
@@ -273,41 +273,9 @@ export async function getActiveQuestionBank() {
   const cfg = getRuntimeConfig();
   const cached = await getCachedQuestions();
   if (cfg.preferSheetQuestions && cached.length > 0) {
-    return { source: 'คลังข้อสอบที่นำเข้า / Google Sheets', questions: cached };
+    return { source: 'Google Sheets (Cached)', questions: cached };
   }
   return { source: 'ชุดโจทย์ตัวอย่างในเครื่อง (Mock Data)', questions: MOCK_QUESTIONS };
-}
-
-/**
- * Merge newly parsed PDF questions into local question bank and activate them immediately
- * mode: 'append' (keeps existing cached/mock questions) | 'replace' (uses only imported set)
- */
-export async function mergeImportedQuestionsLocal(newQuestions, mode = 'append') {
-  const cleanIncoming = newQuestions.map((q) => {
-    const { has_diagram_in_pdf, ...rest } = q;
-    return rest;
-  });
-
-  let finalPool = [];
-  if (mode === 'replace') {
-    finalPool = cleanIncoming;
-  } else {
-    const existingCached = await getCachedQuestions();
-    const base = existingCached.length > 0 ? existingCached : MOCK_QUESTIONS;
-    const byId = new Map(base.map((q) => [q.id, q]));
-    for (const q of cleanIncoming) {
-      byId.set(q.id, q);
-    }
-    finalPool = Array.from(byId.values());
-  }
-
-  await saveCachedQuestions(finalPool);
-  saveRuntimeSettings({ preferSheetQuestions: true });
-
-  return {
-    addedCount: cleanIncoming.length,
-    totalCount: finalPool.length,
-  };
 }
 
 /**
@@ -476,95 +444,6 @@ export async function retryAllPendingSyncs() {
     }
   }
   return results;
-}
-
-/**
- * Push parsed PDF questions directly into Google Sheets (Questions tab) via GAS doPost
- */
-export async function pushQuestionsToGAS(questions) {
-  const cfg = getRuntimeConfig();
-  if (!cfg.GAS_URL) {
-    throw new Error('ยังไม่ได้ตั้งค่า GAS_URL กรุณาตั้งค่าในแท็บ Google Sheets ก่อน');
-  }
-
-  const response = await fetch(cfg.GAS_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'text/plain;charset=utf-8',
-    },
-    body: JSON.stringify({
-      token: cfg.API_TOKEN,
-      action: 'saveQuestions',
-      questions,
-    }),
-    redirect: 'follow',
-  });
-
-  if (!response.ok) {
-    throw new Error(`ส่งข้อมูลขึ้น GAS ไม่สำเร็จ (HTTP ${response.status})`);
-  }
-
-  const data = await response.json();
-  if (!data.ok) {
-    throw new Error(
-      data.error ||
-        'GAS ปฏิเสธคำขอ (หากเคย Deploy Code.gs รุ่นก่อนหน้า กรุณาอัปเดตโค้ด Code.gs และ Deploy ใหม่ หรือใช้ปุ่มคัดลอกตารางวางใน Sheet แทน)'
-    );
-  }
-
-  return {
-    insertedCount: Number(data.insertedCount || 0),
-    skippedCount: Number(data.skippedCount || 0),
-  };
-}
-
-const SHEET_QUESTION_HEADERS = [
-  'id', 'subject', 'sub_topic', 'sub_topic_label',
-  'passage_group', 'passage_text', 'question_text', 'image',
-  'choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e',
-  'answer', 'explanation', 'difficulty', 'expected_seconds', 'active',
-];
-
-function questionToRowArray(q) {
-  const ch = q.choices || {};
-  return [
-    q.id || '',
-    q.subject || 'math',
-    q.sub_topic || 'general',
-    q.sub_topic_label || '',
-    q.passage_group || '',
-    q.passage_text || '',
-    q.question_text || '',
-    q.image || '',
-    ch.A || '',
-    ch.B || '',
-    ch.C || '',
-    ch.D || '',
-    ch.E || '',
-    q.answer || 'A',
-    q.explanation || '',
-    q.difficulty || 'medium',
-    String(q.expected_seconds || 90),
-    'TRUE',
-  ];
-}
-
-export function questionsToCSV(questions) {
-  const esc = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
-  const lines = [SHEET_QUESTION_HEADERS.join(',')];
-  for (const q of questions) {
-    lines.push(questionToRowArray(q).map(esc).join(','));
-  }
-  return '\uFEFF' + lines.join('\r\n');
-}
-
-export function questionsToTSV(questions, includeHeader = false) {
-  const cleanCell = (val) => String(val ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
-  const lines = includeHeader ? [SHEET_QUESTION_HEADERS.join('\t')] : [];
-  for (const q of questions) {
-    lines.push(questionToRowArray(q).map(cleanCell).join('\t'));
-  }
-  return lines.join('\n');
 }
 
 // ===========================================================================
