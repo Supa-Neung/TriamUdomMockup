@@ -1489,5 +1489,846 @@ const quizData = {
                 explain: "คณะราษฎรเปลี่ยนแปลงการปกครองเป็นระบอบประชาธิปไตยภายใต้รัฐธรรมนูญในสมัยรัชกาลที่ 7 (ส่วนการเปลี่ยนชื่อเป็นประเทศไทยเกิดในปี พ.ศ. 2482)"
             }
         ]
+    },
+
+    // =========================================================================
+    // 11. ภาษาอังกฤษ ชุดที่ 3: Reading Comprehension, Inference & Cloze (20 ข้อ)
+    // =========================================================================
+    tu_eng_reading_cloze: {
+        title: "ภาษาอังกฤษ TU ชุดที่ 3 (Reading, Inference & Cloze 20 ข้อ)",
+        subject: "english",
+        tracks: ["sci-math", "art-math", "art-lang"],
+        icon: "📰",
+        desc: "จับใจความ (Main Idea) อนุมาน (Inference) น้ำเสียงผู้เขียน (Tone) อ้างอิง (Reference) และ Cloze Test แนวข้อสอบจริงเตรียมอุดมฯ",
+        recommendedMinutes: 25,
+        questions: [
+            {
+                q: "Passage: 'Urban vertical farms use up to 95% less water than traditional agriculture and can operate year-round regardless of droughts. However, their heavy reliance on artificial LED lighting drives up electricity costs, limiting most operations to leafy greens rather than staple crops like rice or wheat.' — What is the main idea of this passage?",
+                topic: "Reading: Main Idea",
+                options: [
+                    "Vertical farming has completely replaced traditional rice and wheat agriculture.",
+                    "Vertical farming saves water and runs year-round, but high energy costs restrict its crop variety.",
+                    "LED lighting technology is the primary cause of global droughts.",
+                    "Leafy greens require more water than staple grain crops."
+                ],
+                ans: "Vertical farming saves water and runs year-round, but high energy costs restrict its crop variety.",
+                explain: "บทความกล่าวถึงทั้งข้อดี (ประหยัดน้ำ 95% และปลูกได้ตลอดปี) และข้อจำกัด (ค่าไฟ LED สูงจึงจำกัดอยู่แค่ผักใบเขียว)"
+            },
+            {
+                q: "Passage: 'When sleep-deprived participants were asked to solve logic puzzles, their reaction time dropped by 30%, yet they rated their own performance as highly accurate.' — What can be inferred from this finding?",
+                topic: "Reading: Inference",
+                options: [
+                    "Sleep deprivation impairs both cognitive speed and accurate self-assessment.",
+                    "Lack of sleep makes people solve logic puzzles faster than usual.",
+                    "Participants intentionally lied about how well they performed.",
+                    "Logic puzzles do not require sleep to be solved accurately."
+                ],
+                ans: "Sleep deprivation impairs both cognitive speed and accurate self-assessment.",
+                explain: "ผู้ที่อดนอนตอบสนองช้าลง 30% แต่กลับประเมินตัวเองว่าทำได้แม่นยำมาก แสดงว่าการอดนอนทำให้ทั้งความเร็วและการประเมินตนเองแย่ลง"
+            },
+            {
+                q: "Passage: 'Far from being a mere relic of the past, the hand-woven silk industry in northeastern Thailand has reinvented itself through digital storytelling and eco-friendly natural dyes.' — What is the author's tone?",
+                topic: "Reading: Tone & Attitude",
+                options: ["Skeptical", "Appreciative", "Sarcastic", "Pessimistic"],
+                ans: "Appreciative",
+                explain: "การใช้ถ้อยคำเชิงบวกอย่าง 'Far from being a mere relic' และ 'reinvented itself' แสดงน้ำเสียงชื่นชม (Appreciative)"
+            },
+            {
+                q: "Passage: 'Coral reefs shelter roughly a quarter of all marine species, even though they occupy less than one percent of the ocean floor. When ocean temperatures spike, corals expel the microscopic algae living inside them, leaving the reefs bleached and vulnerable.' — What does the word 'them' refer to?",
+                topic: "Reading: Reference",
+                options: ["Marine species", "Ocean temperatures", "Corals", "Microscopic algae"],
+                ans: "Corals",
+                explain: "'corals expel the microscopic algae living inside them' — คำว่า them อ้างถึง corals (ปะการังที่ขับสาหร่ายที่อาศัยอยู่ในตัวมันออกมา)"
+            },
+            {
+                q: "Passage: 'While some critics dismiss video games as mindless escapism, neuroscientists have found that strategy games can sharpen spatial reasoning and working memory.' — In this context, 'dismiss' most nearly means _____.",
+                topic: "Reading: Vocabulary in Context",
+                options: ["celebrate enthusiastically", "reject as unimportant", "investigate thoroughly", "regulate strictly"],
+                ans: "reject as unimportant",
+                explain: "dismiss something as... แปลว่า ปัดตก/มองข้ามว่าเป็นเรื่องไม่สำคัญหรือไร้สาระ"
+            },
+            {
+                q: "Passage: 'Unlike print encyclopedias that became outdated the moment they left the press, collaborative online references evolve continuously, though readers must remain vigilant about verifying sources.' — According to the passage, what is a drawback of collaborative online references?",
+                topic: "Reading: Detail",
+                options: [
+                    "They can never be updated after publication.",
+                    "They are far more expensive than print encyclopedias.",
+                    "Their information still requires careful source verification by readers.",
+                    "They contain fewer topics than traditional books."
+                ],
+                ans: "Their information still requires careful source verification by readers.",
+                explain: "ตอนท้ายระบุชัดว่า 'though readers must remain vigilant about verifying sources' (ผู้อ่านยังต้องระมัดระวังในการตรวจสอบแหล่งอ้างอิง)"
+            },
+            {
+                q: "Passage: 'Many teenagers believe multitasking while studying saves time. In reality, rapidly switching between textbook notes and chat notifications forces the brain to pay a \"switching cost,\" lengthening total study time and weakening retention.' — What does 'switching cost' imply?",
+                topic: "Reading: Inference",
+                options: [
+                    "The monthly fee charged for messaging apps",
+                    "The mental energy and time lost each time attention shifts between tasks",
+                    "The price of buying digital textbooks instead of paper ones",
+                    "A reward the brain gets from answering notifications quickly"
+                ],
+                ans: "The mental energy and time lost each time attention shifts between tasks",
+                explain: "บริบทอธิบายว่าการสลับสมาธิไปมาทำให้เสียเวลาเรียนนานขึ้นและจำได้น้อยลง ซึ่งคือต้นทุนทางสมองจากการสลับงาน"
+            },
+            {
+                q: "Cloze: 'To reduce plastic waste, the municipal council introduced a small surcharge on single-use bags; _____, shoppers quickly developed the habit of bringing reusable totes.'",
+                topic: "Cloze Test: Connectors",
+                options: ["nevertheless", "consequently", "otherwise", "meanwhile"],
+                ans: "consequently",
+                explain: "ประโยคหลังเป็นผลลัพธ์จากมาตรการเก็บค่าถุงพลาสติกในประโยคแรก จึงใช้ consequently (ดังนั้น/ส่งผลให้)"
+            },
+            {
+                q: "Cloze: '_____ the museum's modest exterior, its galleries house one of the finest collections of ancient Southeast Asian ceramics in the world.'",
+                topic: "Cloze Test: Prepositions",
+                options: ["Although", "Notwithstanding", "Because of", "In addition to"],
+                ans: "Notwithstanding",
+                explain: "หน้าข้อความที่เป็นคำนาม (the museum's modest exterior) และมีความหมายขัดแย้ง ใช้ Notwithstanding (= Despite / แม้ว่าจะมี)"
+            },
+            {
+                q: "Cloze: 'Before launching the satellite, engineers conducted a _____ series of stress tests to ensure every circuit could withstand extreme radiation.'",
+                topic: "Cloze Test: Vocabulary",
+                options: ["rigorous", "hasty", "superficial", "lenient"],
+                ans: "rigorous",
+                explain: "rigorous แปลว่า เข้มงวด ถี่ถ้วน จริงจัง เหมาะกับบริบทการทดสอบก่อนปล่อยดาวเทียม"
+            },
+            {
+                q: "Passage: 'Biomimicry looks to nature for engineering solutions. For instance, Japan's Shinkansen bullet train was redesigned with a nose modeled after the kingfisher's beak, eliminating loud tunnel booms while boosting speed and energy efficiency.' — Why does the author mention the kingfisher?",
+                topic: "Reading: Author's Purpose",
+                options: [
+                    "To argue that high-speed trains endanger wild birds",
+                    "To provide a concrete example of nature-inspired engineering",
+                    "To compare Japanese birds with European species",
+                    "To explain why tunnels are no longer needed in Japan"
+                ],
+                ans: "To provide a concrete example of nature-inspired engineering",
+                explain: "คำว่า 'For instance' ชี้ชัดว่าผู้เขียนยกตัวอย่างนกกระเต็น (kingfisher) เพื่ออธิบายแนวคิด Biomimicry ให้เห็นภาพ"
+            },
+            {
+                q: "Passage: 'Historically, salt was so prized that Roman soldiers were sometimes paid an allowance to buy it—a practice that gave rise to the English word \"salary.\"' — What can be concluded from the sentence?",
+                topic: "Reading: Detail & Etymology",
+                options: [
+                    "Roman soldiers refused to accept gold coins.",
+                    "Salt was once considered an extremely valuable commodity.",
+                    "The English word 'salary' originally meant fresh water.",
+                    "Only soldiers were legally permitted to consume salt."
+                ],
+                ans: "Salt was once considered an extremely valuable commodity.",
+                explain: "'salt was so prized' แปลว่าเกลือเคยเป็นสิ่งที่มีค่ามากในอดีตจนเป็นที่มาของคำว่า salary"
+            },
+            {
+                q: "Passage: 'When a city replaces dark asphalt pavements with reflective \"cool pavements,\" surface temperatures can drop by up to 10°C, easing the urban heat island effect.' — Which headline best summarizes this passage?",
+                topic: "Reading: Best Title",
+                options: [
+                    "How Reflective Roads Help Cool Overheated Cities",
+                    "Why Dark Asphalt Is Stronger Than Concrete",
+                    "Islands Around the World Face Rising Sea Levels",
+                    "Car Drivers Prefer Darker Streets at Night"
+                ],
+                ans: "How Reflective Roads Help Cool Overheated Cities",
+                explain: "ใจความหลักคือการเปลี่ยนพื้นถนนเป็นแบบสะท้อนความร้อนช่วยลดอุณหภูมิและบรรเทาปรากฏการณ์เกาะความร้อนในเมือง"
+            },
+            {
+                q: "Cloze: 'The scholarship committee evaluates candidates not solely on exam scores, _____ on their community initiative and intellectual curiosity.'",
+                topic: "Cloze Test: Correlative Conjunctions",
+                options: ["and also", "but also", "or else", "rather than"],
+                ans: "but also",
+                explain: "โครงสร้างคู่ขนาน not solely A, but also B (= not only... but also...)"
+            },
+            {
+                q: "Cloze: 'Once a thriving trading port, the town gradually fell into _____ after the river silted up and ships could no longer reach its docks.'",
+                topic: "Cloze Test: Vocabulary",
+                options: ["prosperity", "decline", "expansion", "prominence"],
+                ans: "decline",
+                explain: "fall into decline เป็นสำนวนแปลว่า เสื่อมโทรมลง/ซบเซาลง สอดคล้องกับแม่น้ำตื้นเขินจนเรือเข้าเทียบท่าไม่ได้"
+            },
+            {
+                q: "Passage: 'A study of 400 bilingual teenagers showed that switching regularly between two languages strengthens executive control—the brain's ability to filter out distractions and adapt to new rules.' — Which statement is NOT supported by the passage?",
+                topic: "Reading: Negative Factual",
+                options: [
+                    "The research examined 400 teenagers who spoke two languages.",
+                    "Using two languages regularly benefits executive control.",
+                    "Executive control helps the brain ignore distractions.",
+                    "Monolingual teenagers are incapable of adapting to new rules."
+                ],
+                ans: "Monolingual teenagers are incapable of adapting to new rules.",
+                explain: "บทความไม่ได้กล่าวว่าเด็กพูดภาษาเดียว 'ไม่สามารถ' ปรับตัวได้ เพียงแต่กล่าวว่าเด็กสองภาษามีการฝึก executive control มากขึ้น"
+            },
+            {
+                q: "Cloze: 'Students who procrastinate often underestimate the time required to revise thoroughly, _____ leaves them stressed on the eve of the exam.'",
+                topic: "Cloze Test: Non-defining Relative Clause",
+                options: ["that", "what", "which", "whom"],
+                ans: "which",
+                explain: "ใช้ ', which' เพื่อขยายทั้งประโยคข้างหน้า (การประเมินเวลาต่ำเกินไป ซึ่งเป็นสิ่งที่ทำให้เครียด) ห้ามใช้ that หลังจุลภาค"
+            },
+            {
+                q: "Passage: 'Although autonomous delivery robots promise lower shipping fees, uneven sidewalks and unpredictable pedestrian traffic remain formidable hurdles in dense Asian megacities.' — What does 'formidable hurdles' mean?",
+                topic: "Reading: Vocabulary in Context",
+                options: ["minor inconveniences", "daunting obstacles", "unexpected shortcuts", "profitable incentives"],
+                ans: "daunting obstacles",
+                explain: "formidable แปลว่า น่าเกรงขาม/ยากจะเอาชนะ และ hurdles แปลว่า อุปสรรค จึงตรงกับ daunting obstacles"
+            },
+            {
+                q: "Cloze: 'Had the warning system been activated ten minutes earlier, coastal residents _____ ample time to evacuate to higher ground.'",
+                topic: "Cloze Test: Conditionals",
+                options: ["would have", "will have had", "would have had", "had had"],
+                ans: "would have had",
+                explain: "If-Clause Type 3 แบบ Inversion (Had + S + V.3) ใช้คู่กับ would have + V.3 (have เป็นกริยาแท้รูป V.3 คือ had → would have had)"
+            },
+            {
+                q: "Passage: 'Good note-taking is not about transcribing every word a lecturer utters; rather, it is the active process of distilling complex ideas into structured connections.' — According to the author, effective note-taking involves _____.",
+                topic: "Reading: Paraphrasing",
+                options: [
+                    "copying every sentence verbatim during class",
+                    "synthesizing and organizing key concepts meaningfully",
+                    "avoiding writing anything down until after class",
+                    "memorizing slides without linking ideas together"
+                ],
+                ans: "synthesizing and organizing key concepts meaningfully",
+                explain: "'distilling complex ideas into structured connections' มีความหมายตรงกับการกลั่นกรอง สังเคราะห์ และจัดระบบแนวคิดสำคัญ"
+            }
+        ]
+    },
+
+    // =========================================================================
+    // 12. ภาษาอังกฤษ ชุดที่ 4: Advanced Grammar, Error & Nuance (20 ข้อ)
+    // =========================================================================
+    tu_eng_advanced_mix: {
+        title: "ภาษาอังกฤษ TU ชุดที่ 4 (Advanced Grammar, Error & Nuance 20 ข้อ)",
+        subject: "english",
+        tracks: ["sci-math", "art-math", "art-lang"],
+        icon: "🎯",
+        desc: "Causative, Wish, Parallelism, Dangling Modifiers, Gerund/Infinitive Shift, Confusing Words และ Error Identification",
+        recommendedMinutes: 25,
+        questions: [
+            {
+                q: "Because the printer jammed right before the deadline, Napat had the entire science report _____ at a nearby copy shop.",
+                topic: "Causative Verbs",
+                options: ["print", "printing", "printed", "to print"],
+                ans: "printed",
+                explain: "โครงสร้าง Causative แบบ Passive: have + something + V.3 (ให้ร้านพิมพ์รายงานให้) จึงใช้ printed"
+            },
+            {
+                q: "The coach made all athletes _____ an extra kilometer after they arrived late for morning training.",
+                topic: "Causative Verbs",
+                options: ["run", "to run", "running", "ran"],
+                ans: "run",
+                explain: "โครงสร้าง make + someone + V.inf (ไม่ใส่ to) ในประโยค Active จึงใช้ run"
+            },
+            {
+                q: "I deeply regret _____ you that your application was submitted past the official cutoff time.",
+                topic: "Gerund vs Infinitive Shift",
+                options: ["inform", "informing", "to inform", "informed"],
+                ans: "to inform",
+                explain: "regret + to V.inf ใช้เมื่อรู้สึกเสียใจที่ต้องแจ้งข่าวร้ายในขณะนั้น (ส่วน regret + V-ing ใช้เสียใจกับสิ่งที่ทำไปแล้วในอดีต)"
+            },
+            {
+                q: "On their way home from tutoring, the students stopped _____ a quick bowl of noodles near Siam Square.",
+                topic: "Gerund vs Infinitive Shift",
+                options: ["eat", "eating", "to eat", "eaten"],
+                ans: "to eat",
+                explain: "stop + to V.inf แปลว่า หยุดเดิน/หยุดกิจกรรมเดิม 'เพื่อไปทำอีกอย่าง' (แวะกินก๋วยเตี๋ยว) ต่างจาก stop + V-ing ที่แปลว่าเลิกทำสิ่งนั้น"
+            },
+            {
+                q: "Which sentence is grammatically CORRECT and free of a dangling modifier?",
+                topic: "Dangling Modifiers",
+                options: [
+                    "Walking through the botanical garden, the rare orchids amazed the visitors.",
+                    "Walking through the botanical garden, the visitors were amazed by the rare orchids.",
+                    "Having finished the exam early, the answer sheet was checked twice.",
+                    "Exhausted from the marathon, a cold bottle of water felt refreshing."
+                ],
+                ans: "Walking through the botanical garden, the visitors were amazed by the rare orchids.",
+                explain: "ประธานหลังจุลภาคต้องเป็นผู้กระทำกริยา 'Walking' ซึ่งคือ the visitors (กล้วยไม้ กระดาษคำตอบ และขวดน้ำ เดินหรือสอบไม่ได้)"
+            },
+            {
+                q: "If she had invested in renewable energy startups ten years ago, she _____ financially independent today.",
+                topic: "Mixed Conditionals",
+                options: ["will be", "would be", "would have been", "is"],
+                ans: "would be",
+                explain: "Mixed Conditional (เหตุในอดีต Type 3: had invested → ผลในปัจจุบัน 'today' Type 2: would + V.inf) จึงใช้ would be"
+            },
+            {
+                q: "I wish I _____ more attention during last semester's chemistry labs; these stoichiometry questions look tough now.",
+                topic: "Wish Clauses",
+                options: ["pay", "paid", "had paid", "would pay"],
+                ans: "had paid",
+                explain: "ปรารถนาตรงข้ามกับความจริงในอดีต (last semester) ใช้ wish + S + Past Perfect (had + V.3): had paid"
+            },
+            {
+                q: "To succeed in the competition, participants must demonstrate creativity, analytical precision, and _____.",
+                topic: "Parallel Structure",
+                options: [
+                    "how to collaborate effectively",
+                    "effective collaboration",
+                    "collaborating effectively is needed",
+                    "to collaborate with effectiveness"
+                ],
+                ans: "effective collaboration",
+                explain: "โครงสร้างคู่ขนาน (Parallelism): creativity (นาม), analytical precision (นาม), และ effective collaboration (นาม)"
+            },
+            {
+                q: "The newly enacted policy had a profound _____ on how schools integrate artificial intelligence into classrooms.",
+                topic: "Confusing Words",
+                options: ["affect", "effect", "effective", "affection"],
+                ans: "effect",
+                explain: "หลังคำคุณศัพท์ 'a profound' ต้องเป็นคำนาม effect (ผลกระทบ) ส่วน affect มักใช้เป็นกริยา (ส่งผลต่อ)"
+            },
+            {
+                q: "Choosing a hybrid vehicle proved to be a very _____ decision, cutting the family's monthly fuel expenses in half.",
+                topic: "Confusing Words",
+                options: ["economic", "economical", "economy", "economist"],
+                ans: "economical",
+                explain: "economical แปลว่า ประหยัด คุ้มค่า (ใช้กับรถหรือค่าใช้จ่าย) ส่วน economic แปลว่า เกี่ยวกับเศรษฐกิจ"
+            },
+            {
+                q: "After a grueling six-hour hike, the campers decided to _____ down in their tents and rest before sunset.",
+                topic: "Confusing Words (Lie/Lay)",
+                options: ["lay", "lie", "laid", "lain"],
+                ans: "lie",
+                explain: "lie (นอนลง — อกรรมกริยา ผัน lie-lay-lain) ใช้คู่กับ down โดยไม่มีกรรม ส่วน lay (วางบางสิ่ง — สกรรมกริยา ผัน lay-laid-laid) ต้องมีกรรม"
+            },
+            {
+                q: "Little _____ that the unassuming transfer student had already won two international mathematics olympiad medals.",
+                topic: "Inversion",
+                options: ["the class knew", "did the class know", "knew the class", "was the class know"],
+                ans: "did the class know",
+                explain: "Little มีความหมายเชิงปฏิเสธ เมื่อวางต้นประโยคต้องใช้ Inversion (did + S + V.inf): did the class know"
+            },
+            {
+                q: "No sooner had the conductor raised his baton _____ the entire symphony hall fell completely silent.",
+                topic: "Correlative Inversion",
+                options: ["when", "than", "that", "then"],
+                ans: "than",
+                explain: "โครงสร้างตายตัว: No sooner ... than ... (ส่วน Hardly / Scarcely ... when ...)"
+            },
+            {
+                q: "The debate team captain, together with her three teammates, _____ scheduled to depart for Singapore tomorrow morning.",
+                topic: "Subject-Verb Agreement",
+                options: ["is", "are", "were", "have been"],
+                ans: "is",
+                explain: "คำเชื่อม together with / as well as / along with ผันกริยาตามประธานตัวหน้า (The debate team captain = เอกพจน์) จึงใช้ is"
+            },
+            {
+                q: "Identify the error: 'The amount [A] of books donated [B] to the rural library exceeded [C] our expectations [D].'",
+                topic: "Error Identification",
+                options: ["A (The amount)", "B (donated)", "C (exceeded)", "D (our expectations)"],
+                ans: "A (The amount)",
+                explain: "books เป็นคำนามนับได้พหูพจน์ ห้ามใช้ The amount of (ใช้กับนามนับไม่ได้) ต้องแก้เป็น The number of"
+            },
+            {
+                q: "Identify the error: 'She is looking forward [A] to meet [B] her former classmates [C] at the alumni reunion [D].'",
+                topic: "Error Identification",
+                options: ["A (looking forward)", "B (to meet)", "C (her former classmates)", "D (at the alumni reunion)"],
+                ans: "B (to meet)",
+                explain: "look forward to มี to เป็นบุพบท ต้องตามด้วย Gerund (V-ing) จึงต้องแก้ to meet เป็น to meeting"
+            },
+            {
+                q: "Identify the error: 'Hardly anyone [A] in the auditorium couldn't hear [B] the guest speaker clearly [C] due to the faulty microphone [D].'",
+                topic: "Error Identification",
+                options: ["A (Hardly anyone)", "B (couldn't hear)", "C (clearly)", "D (due to)"],
+                ans: "B (couldn't hear)",
+                explain: "Hardly เป็นคำปฏิเสธอยู่แล้ว ห้ามใช้ซ้อนกับ couldn't (Double Negative) ต้องแก้เป็น could hear"
+            },
+            {
+                q: "Identify the error: 'Neither of the two proposals [A] submitted yesterday [B] were accepted [C] by the board of directors [D].'",
+                topic: "Error Identification",
+                options: ["A (Neither of the two proposals)", "B (submitted yesterday)", "C (were accepted)", "D (by the board of directors)"],
+                ans: "C (were accepted)",
+                explain: "Neither of + นามพหูพจน์ ในภาษาเขียนมาตรฐาน/ข้อสอบเตรียมอุดมฯ ใช้กริยาเอกพจน์ ต้องแก้ were accepted เป็น was accepted"
+            },
+            {
+                q: "The museum curator insisted that every fragile artifact _____ handled with cotton gloves at all times.",
+                topic: "Subjunctive Passive",
+                options: ["is", "was", "be", "being"],
+                ans: "be",
+                explain: "โครงสร้าง Subjunctive (insist that + S + V.inf) เมื่อเป็น Passive Voice จึงใช้ be + V.3 (be handled)"
+            },
+            {
+                q: "What distinguishes a _____ monument from an ordinary old building is the pivotal role it played in shaping national history.",
+                topic: "Confusing Words",
+                options: ["historic", "historical", "historian", "prehistory"],
+                ans: "historic",
+                explain: "historic แปลว่า สำคัญยิ่งในประวัติศาสตร์ (เช่น historic monument/victory) ส่วน historical แปลว่า เกี่ยวข้องกับประวัติศาสตร์ทั่วไป"
+            }
+        ]
+    },
+
+    // =========================================================================
+    // 13. ภาษาไทย ชุดที่ 3: เจาะลึกหลักภาษา การอ่านวิเคราะห์ & วรรณคดี (20 ข้อ)
+    // =========================================================================
+    tu_thai_tu_intensive: {
+        title: "ภาษาไทย TU ชุดที่ 3 (เจาะลึกหลักภาษา วรรณคดี & ตีความ 20 ข้อ)",
+        subject: "thai",
+        tracks: ["sci-math", "art-math", "art-lang"],
+        icon: "🏮",
+        desc: "คำเป็น-คำตาย คำยืมหลายภาษา ประโยคกำกวม/บกพร่อง ราชาศัพท์ขั้นสูง โวหารภาพพจน์ ฉันทลักษณ์ และการอ่านอนุมานแนวเตรียมอุดมฯ",
+        recommendedMinutes: 25,
+        questions: [
+            {
+                q: "คำในข้อใดทุกคำเป็น 'คำตาย' ทั้งหมด",
+                topic: "คำเป็น-คำตาย",
+                options: [
+                    "รัก บุตร โชค กะปิ",
+                    "นก ไม้ ฟ้า ดิน",
+                    "กลม ลม นอน วัน",
+                    "ใจ เกา เขา เมา"
+                ],
+                ans: "รัก บุตร โชค กะปิ",
+                explain: "คำตายคือคำที่สะกดด้วยแม่ กก กด กบ (รัก-กก, บุตร-กด, โชค-กก) หรือประสมสระเสียงสั้นไม่มีตัวสะกด (กะ-ปิ)"
+            },
+            {
+                q: "ข้อใดมี 'อักษรนำ' ทุกคำ",
+                topic: "อักษรนำและคำควบกล้ำ",
+                options: [
+                    "ตลาด สนิท อย่า ตลิ่ง",
+                    "กราบ ปลา ควาย ตรวจ",
+                    "จริง เศร้า สร้าง ทราย",
+                    "เพลิน กลาง คลื่น พราน"
+                ],
+                ans: "ตลาด สนิท อย่า ตลิ่ง",
+                explain: "ตลาด สนิท ตลิ่ง (ออกเสียงอะกึ่งเสียง พยางค์หลังผันตามอักษรสูง/กลางตัวหน้า) และ อย่า (อ นำ ย) ล้วนเป็นอักษรนำ ส่วนข้ออื่นเป็นคำควบกล้ำแท้และไม่แท้"
+            },
+            {
+                q: "คำในข้อใดเป็นคำยืมจาก 'ภาษาจีน' ทั้งหมด",
+                topic: "คำยืมภาษาต่างประเทศ",
+                options: [
+                    "ก๋วยเตี๋ยว เก้าอี้ เต้าหู้ โจ๊ก",
+                    "บุหงา บุหลัน สลาตัน กะลาสี",
+                    "เสด็จ เผด็จ บังคม กระทรวง",
+                    "กีฬา ปัญญา มัธยม ภรรยา"
+                ],
+                ans: "ก๋วยเตี๋ยว เก้าอี้ เต้าหู้ โจ๊ก",
+                explain: "ก๋วยเตี๋ยว เก้าอี้ เต้าหู้ โจ๊ก เป็นคำยืมภาษาจีน (ส่วน บุหงา บุหลัน สลาตัน มาจากชวา-มลายู)"
+            },
+            {
+                q: "คำยืมในข้อใดมาจากภาษา 'ชวา-มลายู' ทั้งหมด",
+                topic: "คำยืมภาษาต่างประเทศ",
+                options: [
+                    "ตุนาหงัน บุหลัน ทุเรียน กริช",
+                    "กังวล ดำเนิน ฉลอง บังเอิญ",
+                    "เก๊กฮวย บะหมี่ ซาลาเปา เฉาก๊วย",
+                    "เค้ก โบนัส ฟุตบอล โควตา"
+                ],
+                ans: "ตุนาหงัน บุหลัน ทุเรียน กริช",
+                explain: "ตุนาหงัน (คู่หมั้น), บุหลัน (พระจันทร์), ทุเรียน, กริช เป็นคำยืมชวา-มลายูที่พบมากในวรรณคดีเรื่องอิเหนาและชีวิตประจำวัน"
+            },
+            {
+                q: "ข้อใดมีโครงสร้างเป็น 'คำซ้อนเพื่อเสียง' (เน้นความไพเราะคล้องจอง)",
+                topic: "คำซ้อน",
+                options: ["เกะกะ อึกทึก โครมคราม", "บ้านเรือน ถ้วยชาม เสื้อผ้า", "เท็จจริง ดีชั่ว ผิดถูก", "พ่อแม่ พี่น้อง ปู่ย่า"],
+                ans: "เกะกะ อึกทึก โครมคราม",
+                explain: "คำซ้อนเพื่อเสียงมักมีเสียงพยัญชนะต้นหรือสระคล้องกันเพื่อสร้างจังหวะและอารมณ์ เช่น เกะกะ อึกทึก โครมคราม"
+            },
+            {
+                q: "ข้อใดเป็น 'ประโยคกำกวม' ที่สามารถตีความได้มากกว่าหนึ่งความหมาย",
+                topic: "ความบกพร่องในการใช้ภาษา",
+                options: [
+                    "นักเรียนทุกคนส่งการบ้านครบก่อนเวลาพักกลางวัน",
+                    "คุณครูเตือนนักเรียนที่นั่งคุยกันหลังห้อง",
+                    "ฉันเห็นคนเดินถือร่มสีแดงอยู่ริมถนน",
+                    "เขาตีหมาของเพื่อนบ้านที่วิ่งไล่กัดเด็กจนขาหัก"
+                ],
+                ans: "เขาตีหมาของเพื่อนบ้านที่วิ่งไล่กัดเด็กจนขาหัก",
+                explain: "ส่วนขยาย 'จนขาหัก' กำกวม ไม่ชัดเจนว่าหมาขาหักเพราะถูกตี หรือเด็กขาหักเพราะถูกหมาไล่กัด"
+            },
+            {
+                q: "ข้อใดใช้คำสันธานเชื่อมประโยคแบบ 'ให้เลือกอย่างใดอย่างหนึ่ง'",
+                topic: "ชนิดของประโยคและคำสันธาน",
+                options: [
+                    "กว่าถั่วจะสุกงาก็ไหม้เสียแล้ว",
+                    "เธอจะนั่งรถไฟฟ้าหรือจะเดินไปหอสมุดกับฉัน",
+                    "ถึงแม้ฝนจะตกหนักเขาก็ยังมาสอบตรงเวลา",
+                    "เพราะเขาฝึกทำโจทย์สม่ำเสมอจึงสอบติดคณะที่หวัง"
+                ],
+                ans: "เธอจะนั่งรถไฟฟ้าหรือจะเดินไปหอสมุดกับฉัน",
+                explain: "สันธาน 'หรือ' เชื่อมประโยคความรวมแบบให้เลือกอย่างใดอย่างหนึ่ง (วิกัลปารถประโยค)"
+            },
+            {
+                q: "ประโยคใดใช้ 'คำราชาศัพท์' ไม่ถูกต้อง",
+                topic: "คำราชาศัพท์",
+                options: [
+                    "พระบาทสมเด็จพระเจ้าอยู่หัวพระราชทานปริญญาบัตรแก่บัณฑิต",
+                    "ประชาชนทูลเกล้าฯ ถวายดอกไม้แด่สมเด็จพระกนิษฐาธิราชเจ้า",
+                    "สมเด็จพระนางเจ้าฯ พระบรมราชินีเสด็จพระราชดำเนินทรงเปิดงาน",
+                    "ผู้ว่าราชการจังหวัดน้อมเกล้าฯ ถวายปากกาหนึ่งด้ามแด่พระองค์"
+                ],
+                ans: "ผู้ว่าราชการจังหวัดน้อมเกล้าฯ ถวายปากกาหนึ่งด้ามแด่พระองค์",
+                explain: "'น้อมเกล้าฯ ถวาย' ใช้กับสิ่งของขนาดใหญ่ยกไม่ได้ (เช่น รถยนต์ ที่ดิน) ส่วนของชิ้นเล็กหยิบยกได้ (ปากกา) ต้องใช้ 'ทูลเกล้าฯ ถวาย'"
+            },
+            {
+                q: "คำในข้อใดมีทั้ง 'เสียงพยัญชนะควบกล้ำแท้' และ 'ตัวสะกดในแม่กน'",
+                topic: "ระบบเสียงภาษาไทย",
+                options: ["กราน", "ทราย", "จริง", "สร้อย"],
+                ans: "กราน",
+                explain: "'กราน' มี กร เป็นพยัญชนะควบกล้ำแท้ (ออกเสียง ก+ร พร้อมกัน) และ น เป็นตัวสะกดแม่กน ส่วน ทราย จริง สร้อย เป็นควบไม่แท้"
+            },
+            {
+                q: "คำในข้อใด 'ไม่ใช่' คำพ้องเสียงทั้งหมด",
+                topic: "คำพ้องรูป-พ้องเสียง",
+                options: [
+                    "กานต์ กาล การณ์ กาน",
+                    "จันทน์ จันทร์ จัณฑ์ จัน",
+                    "เพลา (เวลา) เพลา (แกนล้อ)",
+                    "บาท บาตร บาต บาด"
+                ],
+                ans: "เพลา (เวลา) เพลา (แกนล้อ)",
+                explain: "เพลา (เพ-ลา) กับ เพลา (พะ-เลา) เขียนเหมือนกันแต่อ่านต่างกัน จึงเป็น 'คำพ้องรูป' ไม่ใช่คำพ้องเสียง"
+            },
+            {
+                q: "ข้อใดใช้ภาพพจน์แบบ 'สัญลักษณ์' (Symbol) เด่นชัดที่สุด",
+                topic: "โวหารภาพพจน์",
+                options: [
+                    "นกพิราบขาวโบยบินเหนือดินแดนที่เพิ่งผ่านพ้นสงคราม",
+                    "น้ำตาของเธอไหลรินราวกับสายฝนเดือนหก",
+                    "รถไฟแล่นฉึกฉักผ่านทุ่งนาสีเขียวขจี",
+                    "ท้องฟ้าโกรธเกรี้ยวส่งเสียงคำรามลั่น"
+                ],
+                ans: "นกพิราบขาวโบยบินเหนือดินแดนที่เพิ่งผ่านพ้นสงคราม",
+                explain: "'นกพิราบขาว' เป็นสัญลักษณ์สากลแทนสันติภาพ โดยไม่ต้องกล่าวเปรียบเทียบตรงๆ ด้วยคำว่า เหมือน/ดุจ"
+            },
+            {
+                q: "ข้อใดใช้ภาพพจน์แบบ 'สัทพจน์' (การเลียนเสียงธรรมชาติ)",
+                topic: "โวหารภาพพจน์",
+                options: [
+                    "ความยุติธรรมคือตราชูที่ไม่เคยเอนเอียง",
+                    "สายฝนพรำเปาะแปะกระทบหลังคาสังกะสีทั้งคืน",
+                    "เธอกินจุเหมือนช้างสารตัวโต",
+                    "ดอกไม้แย้มยิ้มทักทายดวงอาทิตย์ยามเช้า"
+                ],
+                ans: "สายฝนพรำเปาะแปะกระทบหลังคาสังกะสีทั้งคืน",
+                explain: "คำว่า 'เปาะแปะ' เลียนเสียงเม็ดฝนกระทบหลังคา จัดเป็นสัทพจน์ (Onomatopoeia)"
+            },
+            {
+                q: "ในกลอนสุภาพ (กลอนแปด) คำสุดท้ายของวรรคใดที่ 'ห้ามใช้เสียงสามัญ' ตามหลักนิยมเพื่อความไพเราะ",
+                topic: "ฉันทลักษณ์กลอนสุภาพ",
+                options: ["วรรคสดับ (วรรค 1)", "วรรครับ (วรรค 2)", "วรรครอง (วรรค 3)", "วรรคส่ง (วรรค 4)"],
+                ans: "วรรครับ (วรรค 2)",
+                explain: "กลอนสุภาพนิยมลงท้ายวรรครับด้วยเสียงจัตวา (หรือเอก โท ตรี) และห้ามเสียงสามัญ ส่วนวรรครองและวรรคส่งนิยมเสียงสามัญหรือตรี"
+            },
+            {
+                q: "อินทรวิเชียรฉันท์ 11 มีจำนวนคำในวรรคหน้าและวรรคหลังของแต่ละบาทอย่างไร",
+                topic: "ฉันทลักษณ์",
+                options: [
+                    "วรรคหน้า 5 คำ วรรคหลัง 6 คำ (บังคับครุ-ลหุ)",
+                    "วรรคหน้า 6 คำ วรรคหลัง 5 คำ (ไม่บังคับครุ-ลหุ)",
+                    "วรรคหน้า 4 คำ วรรคหลัง 7 คำ (บังคับเอก-โท)",
+                    "วรรคหน้า 5 คำ วรรคหลัง 5 คำ (บังคับสัมผัสใน)"
+                ],
+                ans: "วรรคหน้า 5 คำ วรรคหลัง 6 คำ (บังคับครุ-ลหุ)",
+                explain: "อินทรวิเชียรฉันท์ 11 มีผังคำเหมือนกาพย์ยานี 11 (5 + 6 = 11 คำต่อบาท) แต่มีบังคับเสียงหนักเบา (ครุ-ลหุ)"
+            },
+            {
+                q: "วรรณคดีเรื่อง 'สามก๊ก' ตอนกวนอูไปรับราชการกับโจโฉ สะท้อนคุณธรรมเด่นข้อใดของกวนอูมากที่สุด",
+                topic: "วรรณคดีไทย",
+                options: [
+                    "ความซื่อสัตย์กตัญญูและยึดมั่นในคำสัตย์ต่อเล่าปี่",
+                    "ความเจ้าเล่ห์เพทุบายเพื่อแย่งชิงอำนาจ",
+                    "ความโลภในลาภยศและม้าเซ็กเธาว์",
+                    "ความประมาทไม่รอบคอบในการวางแผนรบ"
+                ],
+                ans: "ความซื่อสัตย์กตัญญูและยึดมั่นในคำสัตย์ต่อเล่าปี่",
+                explain: "แม้โจโฉจะมอบทรัพย์สมบัติ ตำแหน่ง และม้าเซ็กเธาว์ แต่กวนอูยังคงยึดมั่นในคำสาบานและรีบกลับไปหาเล่าปี่ทันทีที่ทราบข่าว"
+            },
+            {
+                q: "ข้อความ 'เทคโนโลยีปัญญาประดิษฐ์เปรียบเสมือนมีดสองคม หากผู้ใช้ขาดวิจารณญาณ ย่อมตกเป็นเครื่องมือของข้อมูลเท็จได้โดยไม่รู้ตัว' ข้อใดคือสาระสำคัญที่สุด",
+                topic: "การจับใจความสำคัญ",
+                options: [
+                    "ควรยกเลิกการใช้งานปัญญาประดิษฐ์ในโรงเรียนทั้งหมด",
+                    "ผู้ใช้เทคโนโลยีปัญญาประดิษฐ์จำเป็นต้องมีวิจารณญาณเพื่อป้องกันภัยจากข้อมูลเท็จ",
+                    "ข้อมูลเท็จทั้งหมดในโลกออนไลน์เกิดจากปัญญาประดิษฐ์เพียงอย่างเดียว",
+                    "ปัญญาประดิษฐ์มีข้อเสียมากกว่าข้อดีอย่างชัดเจน"
+                ],
+                ans: "ผู้ใช้เทคโนโลยีปัญญาประดิษฐ์จำเป็นต้องมีวิจารณญาณเพื่อป้องกันภัยจากข้อมูลเท็จ",
+                explain: "ผู้เขียนชี้ว่า AI มีทั้งคุณและโทษ (มีดสองคม) จึงเน้นย้ำว่าผู้ใช้ต้องใช้อย่างมีวิจารณญาณ"
+            },
+            {
+                q: "ข้อความ 'ดูเถิด ช่างน่าภูมิใจเสียนี่กระไรที่เห็นขยะเกลื่อนกลาดเต็มชายหาดหลังวันหยุดยาว!' แสดงน้ำเสียงของผู้เขียนแบบใด",
+                topic: "การวิเคราะห์น้ำเสียง",
+                options: ["ชื่นชมยินดี", "ประชดประชันเสียดสี", "ปลอบประโลม", "เป็นกลางเชิงวิชาการ"],
+                ans: "ประชดประชันเสียดสี",
+                explain: "ใช้คำเชิงบวก ('น่าภูมิใจเสียนี่กระไร') กับเหตุการณ์ด้านลบ (ขยะเกลื่อนชายหาด) เพื่อประชดประชัน"
+            },
+            {
+                q: "ข้อใดเป็นการใช้ 'ระดับภาษากึ่งทางการ' ได้เหมาะสมที่สุด",
+                topic: "ระดับภาษา",
+                options: [
+                    "ขอเรียนเชิญท่านผู้มีเกียรติร่วมเป็นสักขีพยานในพิธีลงนามบันทึกข้อตกลงความร่วมมือ",
+                    "วันนี้เราจะมาพูดคุยกันถึงเคล็ดลับการวางแผนอ่านหนังสือสอบเข้า ม.4 ให้ได้ผลจริง",
+                    "เฮ้ย! แกอ่านบทนี้จบยัง เดี๋ยวพรุ่งนี้เทสต์แล้วนะเว้ย",
+                    "ข้าพเจ้าขอกราบเรียนชี้แจงข้อเท็จจริงดังมีรายละเอียดปรากฏตามเอกสารแนบ"
+                ],
+                ans: "วันนี้เราจะมาพูดคุยกันถึงเคล็ดลับการวางแผนอ่านหนังสือสอบเข้า ม.4 ให้ได้ผลจริง",
+                explain: "ภาษากึ่งทางการสุภาพ กระชับ ลดความแข็งกร้าวของภาษาทางการ เหมาะกับการบรรยาย บทความ หรือรายการให้ความรู้"
+            },
+            {
+                q: "จงเรียงลำดับข้อความต่อไปนี้ให้เป็นย่อหน้าที่สมบูรณ์: (1) ส่งผลให้เกิดภาวะเรือนกระจกและอุณหภูมิโลกสูงขึ้น (2) การเผาไหม้เชื้อเพลิงฟอสซิลในภาคอุตสาหกรรมและคมนาคม (3) ดังนั้นทุกประเทศจึงต้องเร่งเปลี่ยนผ่านสู่พลังงานสะอาด (4) ปล่อยก๊าซคาร์บอนไดออกไซด์สู่ชั้นบรรยากาศจำนวนมหาศาล",
+                topic: "การเรียงลำดับความ",
+                options: [
+                    "(2) → (4) → (1) → (3)",
+                    "(1) → (2) → (4) → (3)",
+                    "(2) → (1) → (4) → (3)",
+                    "(3) → (2) → (4) → (1)"
+                ],
+                ans: "(2) → (4) → (1) → (3)",
+                explain: "เรียงตามเหตุไปหาผลและข้อสรุป: ประธานเหตุ (2) → กริยาปล่อยก๊าซ (4) → ผลกระทบโลกร้อน (1) → ข้อสรุปทางออก 'ดังนั้น' (3)"
+            },
+            {
+                q: "คำราชาศัพท์ว่า 'พระบรมสาทิสลักษณ์' แตกต่างจาก 'พระบรมฉายาลักษณ์' อย่างไร",
+                topic: "คำราชาศัพท์",
+                options: [
+                    "พระบรมสาทิสลักษณ์คือภาพวาดหรือภาพเขียน ส่วนพระบรมฉายาลักษณ์คือภาพถ่าย",
+                    "พระบรมสาทิสลักษณ์คือภาพถ่าย ส่วนพระบรมฉายาลักษณ์คือภาพวาด",
+                    "พระบรมสาทิสลักษณ์คือลายพระหัตถ์ ส่วนพระบรมฉายาลักษณ์คือตราประจำพระองค์",
+                    "ทั้งสองคำมีความหมายเหมือนกันทุกประการ ใช้แทนกันได้เสมอ"
+                ],
+                ans: "พระบรมสาทิสลักษณ์คือภาพวาดหรือภาพเขียน ส่วนพระบรมฉายาลักษณ์คือภาพถ่าย",
+                explain: "สาทิส = เหมือน (ภาพวาดให้เหมือน) จึงหมายถึงภาพวาด/ภาพเขียน ส่วน ฉายา = เงา (ภาพจากแสงเงา) จึงหมายถึงภาพถ่าย"
+            }
+        ]
+    },
+
+    // =========================================================================
+    // 14. สังคมศึกษา ชุดที่ 3: เจาะลึกกฎหมาย เศรษฐศาสตร์ ประวัติศาสตร์ & ภูมิศาสตร์ (20 ข้อ)
+    // =========================================================================
+    tu_social_tu_intensive: {
+        title: "สังคมศึกษา TU ชุดที่ 3 (เจาะลึกกฎหมาย เศรษฐศาสตร์ ประวัติฯ & ภูมิฯ 20 ข้อ)",
+        subject: "social",
+        tracks: ["sci-math", "art-math", "art-lang"],
+        icon: "🏛️",
+        desc: "ศาลไทย 4 ประเภท ลำดับศักดิ์กฎหมาย โมฆะ-โมฆียะ กลไกราคา อัตราแลกเปลี่ยน ประวัติศาสตร์เชิงวิเคราะห์ และภูมิศาสตร์สิ่งแวดล้อม",
+        recommendedMinutes: 25,
+        questions: [
+            {
+                q: "ตามรัฐธรรมนูญแห่งราชอาณาจักรไทย พ.ศ. 2560 ข้อพิพาทระหว่างประชาชนกับหน่วยงานของรัฐอันเนื่องจากการใช้อำนาจทางปกครองอยู่ในเขตอำนาจของศาลใด",
+                topic: "ระบบศาลไทย",
+                options: ["ศาลยุติธรรม", "ศาลปกครอง", "ศาลรัฐธรรมนูญ", "ศาลทหาร"],
+                ans: "ศาลปกครอง",
+                explain: "ศาลปกครองมีอำนาจพิจารณาพิพากษาคดีพิพาทระหว่างหน่วยงานของรัฐ/เจ้าหน้าที่รัฐกับเอกชนที่เกิดจากการใช้อำนาจทางปกครองหรือคำสั่งทางปกครอง"
+            },
+            {
+                q: "ข้อใดเรียง 'ลำดับศักดิ์ของกฎหมายไทย' จากสูงสุดไปต่ำสุดได้อย่างถูกต้อง",
+                topic: "ลำดับศักดิ์ของกฎหมาย",
+                options: [
+                    "รัฐธรรมนูญ → พระราชบัญญัติ → พระราชกฤษฎีกา → กฎกระทรวง",
+                    "รัฐธรรมนูญ → กฎกระทรวง → พระราชบัญญัติ → พระราชกฤษฎีกา",
+                    "พระราชบัญญัติ → รัฐธรรมนูญ → พระราชกำหนด → เทศบัญญัติ",
+                    "รัฐธรรมนูญ → พระราชกฤษฎีกา → พระราชบัญญัติ → ข้อบัญญัติท้องถิ่น"
+                ],
+                ans: "รัฐธรรมนูญ → พระราชบัญญัติ → พระราชกฤษฎีกา → กฎกระทรวง",
+                explain: "ลำดับศักดิ์กฎหมายไทย: รัฐธรรมนูญ > พ.ร.ป. > พ.ร.บ./พ.ร.ก./ประมวลกฎหมาย > พ.ร.ฎ. > กฎกระทรวง > กฎหมายองค์กรปกครองส่วนท้องถิ่น"
+            },
+            {
+                q: "นิติกรรมที่มีวัตถุประสงค์ 'ขัดต่อกฎหมายอย่างชัดแจ้ง' (เช่น สัญญาซื้อขายยาเสพติด) มีผลทางกฎหมายเป็นอย่างไร",
+                topic: "กฎหมายแพ่ง: นิติกรรม",
+                options: [
+                    "เป็นโมฆะ (เสียเปล่ามาตั้งแต่ต้น ไม่สามารถให้สัตยาบันได้)",
+                    "เป็นโมฆียะ (มีผลสมบูรณ์จนกว่าจะถูกบอกล้าง)",
+                    "สมบูรณ์ตามกฎหมายหากทั้งสองฝ่ายยินยอมเป็นลายลักษณ์อักษร",
+                    "สมบูรณ์ชั่วคราวจนกว่าศาลจะพิพากษา"
+                ],
+                ans: "เป็นโมฆะ (เสียเปล่ามาตั้งแต่ต้น ไม่สามารถให้สัตยาบันได้)",
+                explain: "นิติกรรมที่ขัดต่อกฎหมายหรือศีลธรรมอันดีตกเป็น 'โมฆะ' คือเสียเปล่ามาตั้งแต่แรก ต่างจาก 'โมฆียะ' (เช่น ผู้เยาว์ทำนิติกรรมโดยไม่ได้รับความยินยอม) ที่ให้สัตยาบันภายหลังได้"
+            },
+            {
+                q: "หากรัฐบาลกำหนด 'ราคาขั้นต่ำ' (Price Floor / การประกันราคา) ให้สูงกว่าราคาดุลยภาพเพื่อช่วยเหลือเกษตรกร จะเกิดภาวะใดขึ้นในตลาด",
+                topic: "กลไกราคาและการแทรกแซงตลาด",
+                options: [
+                    "อุปสงค์ส่วนเกิน (สินค้าขาดตลาด)",
+                    "อุปทานส่วนเกิน (สินค้าล้นตลาด)",
+                    "ตลาดเข้าสู่ดุลยภาพโดยอัตโนมัติทันที",
+                    "ผู้ผลิตลดปริมาณการผลิตลงจนเหลือศูนย์"
+                ],
+                ans: "อุปทานส่วนเกิน (สินค้าล้นตลาด)",
+                explain: "การตั้งราคาขั้นต่ำเหนือจุดดุลยภาพทำให้ปริมาณเสนอขายมากกว่าปริมาณเสนอซื้อ จึงเกิดสินค้าล้นตลาด (อุปทานส่วนเกิน) รัฐมักต้องรับซื้อส่วนเกินเก็บไว้"
+            },
+            {
+                q: "เมื่อค่าเงินบาท 'อ่อนค่าลง' (เช่น จาก 33 บาท/ดอลลาร์ เป็น 37 บาท/ดอลลาร์) กลุ่มใดต่อไปนี้จะได้รับผลดีโดยตรงมากที่สุด",
+                topic: "การค้าระหว่างประเทศและอัตราแลกเปลี่ยน",
+                options: [
+                    "ผู้ประกอบการส่งออกสินค้าไทยและภาคการท่องเที่ยว",
+                    "ผู้นำเข้าเครื่องจักรและน้ำมันดิบจากต่างประเทศ",
+                    "ผู้ปกครองที่ต้องส่งเงินไปให้บุตรเรียนต่อต่างประเทศ",
+                    "นักท่องเที่ยวไทยที่เดินทางไปเที่ยวต่างประเทศ"
+                ],
+                ans: "ผู้ประกอบการส่งออกสินค้าไทยและภาคการท่องเที่ยว",
+                explain: "เงินบาทอ่อนทำให้สินค้าไทยในสายตาต่างชาติถูกลง ส่งออกได้มากขึ้น และเมื่อแลกเงินดอลลาร์กลับมาเป็นเงินบาทจะได้เงินบาทมากขึ้น"
+            },
+            {
+                q: "มาตรการใดต่อไปนี้จัดเป็น 'นโยบายการคลัง' (Fiscal Policy) ของรัฐบาล ไม่ใช่ 'นโยบายการเงิน' ของธนาคารกลาง",
+                topic: "นโยบายการคลังและการเงิน",
+                options: [
+                    "การปรับลดอัตราภาษีเงินได้และเพิ่มงบลงทุนโครงสร้างพื้นฐาน",
+                    "การปรับขึ้นอัตราดอกเบี้ยนโยบายโดยคณะกรรมการ กนง.",
+                    "การซื้อขายพันธบัตรรัฐบาลในตลาดเปิดโดยธนาคารแห่งประเทศไทย",
+                    "การเพิ่มอัตราเงินสดสำรองตามกฎหมายของธนาคารพาณิชย์"
+                ],
+                ans: "การปรับลดอัตราภาษีเงินได้และเพิ่มงบลงทุนโครงสร้างพื้นฐาน",
+                explain: "นโยบายการคลังดำเนินการโดยรัฐบาล (กระทรวงการคลัง) ผ่าน 2 เครื่องมือหลักคือ 'ภาษี' และ 'การใช้จ่ายงบประมาณภาครัฐ'"
+            },
+            {
+                q: "โครงสร้างตลาดที่มีผู้ผลิตเพียง 'น้อยราย' สินค้าคล้ายคลึงหรือแตกต่างกันบ้าง และมีการพึ่งพากันในการตั้งราคา (เช่น ผู้ให้บริการเครือข่ายมือถือ 2-3 รายใหญ่) คือตลาดประเภทใด",
+                topic: "โครงสร้างตลาด",
+                options: [
+                    "ตลาดแข่งขันสมบูรณ์",
+                    "ตลาดกึ่งแข่งขันกึ่งผูกขาด",
+                    "ตลาดผู้ขายน้อยราย (Oligopoly)",
+                    "ตลาดผูกขาดแท้จริง (Monopoly)"
+                ],
+                ans: "ตลาดผู้ขายน้อยราย (Oligopoly)",
+                explain: "ตลาดผู้ขายน้อยรายมีผู้เล่นรายใหญ่เพียงไม่กี่ราย มีอุปสรรคในการเข้าสู่ตลาดสูง และการปรับราคาของรายหนึ่งจะส่งผลต่อคู่แข่งทันที"
+            },
+            {
+                q: "หลักธรรม 'สังคหวัตถุ 4' ซึ่งเป็นธรรมแห่งการอยู่ร่วมกันอย่างสามัคคีในสังคม ประกอบด้วยข้อใด",
+                topic: "พระพุทธศาสนา",
+                options: [
+                    "ทาน ปิยวาจา อัตถจริยา สมานัตตตา",
+                    "เมตตา กรุณา มุทิตา อุเบกขา",
+                    "ศีล สมาธิ ปัญญา วิมุตติ",
+                    "หิริ โอตตัปปะ ขันติ โสรัจจะ"
+                ],
+                ans: "ทาน ปิยวาจา อัตถจริยา สมานัตตตา",
+                explain: "สังคหวัตถุ 4: ทาน (การให้), ปิยวาจา (พูดจาไพเราะ), อัตถจริยา (บำเพ็ญประโยชน์), สมานัตตตา (วางตนเสมอต้นเสมอปลายไม่ถือตัว)"
+            },
+            {
+                q: "หลัก 'ไตรสิกขา' ที่เป็นแนวทางฝึกฝนพัฒนาตนเองตามแนวพระพุทธศาสนาตรงกับข้อใด",
+                topic: "พระพุทธศาสนา",
+                options: [
+                    "อนิจจัง ทุกขัง อนัตตา",
+                    "ศีล สมาธิ ปัญญา",
+                    "ทาน ศีล ภาวนา",
+                    "พุทธ ธรรม สงฆ์"
+                ],
+                ans: "ศีล สมาธิ ปัญญา",
+                explain: "ไตรสิกขาคือข้อฝึกฝน 3 ประการ ได้แก่ อธิศีลสิกขา (ศีล), อธิจิตตสิกขา (สมาธิ), และอธิปัญญาสิกขา (ปัญญา)"
+            },
+            {
+                q: "พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว (รัชกาลที่ 5) ทรงดำเนินการ 'เลิกทาส' ด้วยวิธีการใดจึงไม่เกิดความวุ่นวายหรือสงครามกลางเมือง",
+                topic: "ประวัติศาสตร์ไทยสมัยรัตนโกสินทร์",
+                options: [
+                    "ประกาศเลิกทาสทั้งหมดทันทีภายในวันเดียวโดยไม่จ่ายค่าชดเชย",
+                    "ทรงค่อย ๆ ลดค่าตัวและกำหนดเกษียณอายุลูกทาสที่เกิดตั้งแต่ พ.ศ. 2411 เป็นต้นไป",
+                    "ทรงกู้ยืมเงินจากต่างประเทศมาซื้อตัวทาสทั้งหมดในครั้งเดียว",
+                    "ทรงย้ายทาสทั้งหมดไปตั้งถิ่นฐานใหม่ในหัวเมืองประเทศราช"
+                ],
+                ans: "ทรงค่อย ๆ ลดค่าตัวและกำหนดเกษียณอายุลูกทาสที่เกิดตั้งแต่ พ.ศ. 2411 เป็นต้นไป",
+                explain: "ร.5 ทรงออก พ.ร.บ.พิกัดเกษียณอายุลูกทาสลูกไท พ.ศ. 2417 ค่อยๆ ลดค่าตัวจนหลุดพ้นเป็นไทเมื่ออายุ 21 ปี ทำให้สังคมปรับตัวได้โดยสันติ ก่อนออก พ.ร.บ.เลิกทาส ร.ศ. 124 (พ.ศ. 2448)"
+            },
+            {
+                q: "การปฏิรูปการปกครองในสมัยสมเด็จพระบรมไตรโลกนาถ (อยุธยาตอนต้น) ก่อให้เกิดการเปลี่ยนแปลงสำคัญข้อใด",
+                topic: "ประวัติศาสตร์ไทยสมัยอยุธยา",
+                options: [
+                    "แยกฝ่ายทหาร (สมุหพระกลาโหม) และฝ่ายพลเรือน (สมุหนายก) ออกจากกันชัดเจน",
+                    "ยกเลิกระบบศักดินาและตั้งระบบกระทรวงแบบตะวันตก",
+                    "ย้ายราชธานีจากกรุงศรีอยุธยาไปยังกรุงธนบุรี",
+                    "ลงนามสนธิสัญญาการค้าเสรีกับอังกฤษเป็นครั้งแรก"
+                ],
+                ans: "แยกฝ่ายทหาร (สมุหพระกลาโหม) และฝ่ายพลเรือน (สมุหนายก) ออกจากกันชัดเจน",
+                explain: "สมเด็จพระบรมไตรโลกนาถทรงรวมอำนาจเข้าสู่ส่วนกลาง แยกฝ่ายทหาร-พลเรือน และตรากฎหมายศักดินาอย่างเป็นระบบ"
+            },
+            {
+                q: "ยุค 'ฟื้นฟูศิลปวิทยาการ' (Renaissance) ในทวีปยุโรปเริ่มต้นที่ประเทศใด และมีแนวคิดสำคัญชื่อว่าอะไร",
+                topic: "ประวัติศาสตร์สากล",
+                options: [
+                    "ประเทศอิตาลี — แนวคิดมนุษยนิยม (Humanism)",
+                    "ประเทศอังกฤษ — แนวคิดสังคมนิยม (Socialism)",
+                    "ประเทศฝรั่งเศส — แนวคิดจักรวรรดินิยม (Imperialism)",
+                    "ประเทศสเปน — แนวคิดพาณิชยนิยม (Mercantilism)"
+                ],
+                ans: "ประเทศอิตาลี — แนวคิดมนุษยนิยม (Humanism)",
+                explain: "Renaissance เริ่มที่นครรัฐในอิตาลี (เช่น ฟลอเรนซ์) โดยมีแนวคิดมนุษยนิยมที่เห็นคุณค่าและศักยภาพของมนุษย์ ฟื้นฟูศิลปวิทยาการกรีก-โรมัน"
+            },
+            {
+                q: "เหตุการณ์ 'การทลายกำแพงเบอร์ลิน' ในปี ค.ศ. 1989 มีความหมายเชิงสัญลักษณ์สำคัญต่อประวัติศาสตร์โลกอย่างไร",
+                topic: "ประวัติศาสตร์สากลร่วมสมัย",
+                options: [
+                    "เป็นจุดเริ่มต้นของสงครามโลกครั้งที่ 2",
+                    "เป็นสัญลักษณ์การสิ้นสุดยุคสงครามเย็นและการรวมประเทศเยอรมนี",
+                    "เป็นการก่อตั้งองค์การสันนิบาตชาติ",
+                    "เป็นการประกาศเอกราชของสหรัฐอเมริกา"
+                ],
+                ans: "เป็นสัญลักษณ์การสิ้นสุดยุคสงครามเย็นและการรวมประเทศเยอรมนี",
+                explain: "การทลายกำแพงเบอร์ลินนำไปสู่การรวมเยอรมนีตะวันออก-ตะวันตกในปี 1990 และการล่มสลายของสหภาพโซเวียตในปี 1991 ปิดฉากสงครามเย็น"
+            },
+            {
+                q: "องค์การสหประชาชาติ (UN) ก่อตั้งขึ้นในปี ค.ศ. 1945 หลังสิ้นสุดสงครามโลกครั้งที่ 2 โดยมีสมาชิกถาวรคณะมนตรีความมั่นคง (UNSC) ที่มีสิทธิ์ยับยั้ง (Veto) 5 ประเทศ ได้แก่ข้อใด",
+                topic: "องค์การระหว่างประเทศ",
+                options: [
+                    "สหรัฐอเมริกา สหราชอาณาจักร ฝรั่งเศส รัสเซีย จีน",
+                    "สหรัฐอเมริกา เยอรมนี ญี่ปุ่น อิตาลี แคนาดา",
+                    "สหรัฐอเมริกา อินเดีย บราซิล ออสเตรเลีย รัสเซีย",
+                    "สหราชอาณาจักร ฝรั่งเศส สเปน โปรตุเกส เยอรมนี"
+                ],
+                ans: "สหรัฐอเมริกา สหราชอาณาจักร ฝรั่งเศส รัสเซีย จีน",
+                explain: "สมาชิกถาวร UNSC 5 ชาติ (P5) คือกลุ่มมหาอำนาจฝ่ายสัมพันธมิตรผู้ชนะสงครามโลกครั้งที่ 2: สหรัฐฯ อังกฤษ ฝรั่งเศส รัสเซีย และจีน"
+            },
+            {
+                q: "ลมมรสุมชนิดใดที่พัดผ่านประเทศไทยในช่วงกลางเดือนพฤษภาคมถึงตุลาคม นำความชื้นจากมหาสมุทรอินเดียทำให้เกิด 'ฤดูฝน'",
+                topic: "ภูมิอากาศประเทศไทย",
+                options: [
+                    "ลมมรสุมตะวันตกเฉียงใต้",
+                    "ลมมรสุมตะวันออกเฉียงเหนือ",
+                    "ลมสินค้าตะวันออก",
+                    "ลมบกและลมทะเล"
+                ],
+                ans: "ลมมรสุมตะวันตกเฉียงใต้",
+                explain: "ลมมรสุมตะวันตกเฉียงใต้พัดจากมหาสมุทรอินเดียนำความชื้นเข้าไทยเกิดฤดูฝน ส่วนลมมรสุมตะวันออกเฉียงเหนือพัดจากจีนนำอากาศหนาวแห้งในฤดูหนาว"
+            },
+            {
+                q: "เหตุใดพื้นที่ด้าน 'ตะวันออกของเทือกเขาถนนธงชัยและตะนาวศรี' (เช่น กาญจนบุรี ราชบุรี ตาก) จึงมีปริมาณน้ำฝนน้อยกว่าฝั่งอันดามัน",
+                topic: "ภูมิศาสตร์กายภาพไทย",
+                options: [
+                    "เป็นเขตอับฝน (เงาฝน / Rain Shadow) เพราะเทือกเขาขวางกั้นลมมรสุมตะวันตกเฉียงใต้",
+                    "อยู่ใกล้ขั้วโลกเหนือจึงมีอุณหภูมิต่ำตลอดปี",
+                    "ไม่มีแม่น้ำสายใดไหลผ่านพื้นที่ดังกล่าวเลย",
+                    "ได้รับอิทธิพลจากกระแสน้ำเย็นจากมหาสมุทรแปซิฟิก"
+                ],
+                ans: "เป็นเขตอับฝน (เงาฝน / Rain Shadow) เพราะเทือกเขาขวางกั้นลมมรสุมตะวันตกเฉียงใต้",
+                explain: "ลมมรสุมตะวันตกเฉียงใต้ปะทะด้านรับลมจนฝนตกหนักฝั่งตะวันตก เมื่อข้ามเทือกเขาไปด้านตะวันออกจึงแห้งแล้งเกิดเป็นเขตเงาฝน"
+            },
+            {
+                q: "ชั้นบรรยากาศใดของโลกที่มี 'ชั้นโอโซน' (Ozone Layer) หนาแน่นที่สุด ทำหน้าที่ดูดกลืนรังสีอัลตราไวโอเลต (UV) ที่เป็นอันตราย",
+                topic: "บรรยากาศและสิ่งแวดล้อม",
+                options: ["โทรโพสเฟียร์", "สตราโตสเฟียร์", "มีโซสเฟียร์", "เทอร์โมสเฟียร์"],
+                ans: "สตราโตสเฟียร์",
+                explain: "ชั้นโอโซนอยู่ในชั้นสตราโตสเฟียร์ (Stratosphere) สูงประมาณ 15-35 กม. ส่วนปรากฏการณ์ลมฟ้าอากาศและเมฆฝนเกิดในชั้นโทรโพสเฟียร์"
+            },
+            {
+                q: "ข้อใดคือ 'จุดอ่อน' สำคัญของแผนที่แบบเมอร์เคเตอร์ (Mercator Projection) ที่นิยมใช้ในการเดินเรือและแผนที่ออนไลน์ทั่วไป",
+                topic: "แผนที่และภูมิศาสตร์",
+                options: [
+                    "ไม่สามารถบอกทิศทางได้ถูกต้อง",
+                    "ขยายขนาดพื้นที่บริเวณละติจูดสูงใกล้ขั้วโลกให้ดูใหญ่เกินจริงมาก (เช่น กรีนแลนด์ดูใหญ่พอๆ กับแอฟริกา)",
+                    "ไม่สามารถแสดงพื้นที่บริเวณเส้นศูนย์สูตรได้",
+                    "แสดงได้เฉพาะภูมิประเทศใต้มหาสมุทรเท่านั้น"
+                ],
+                ans: "ขยายขนาดพื้นที่บริเวณละติจูดสูงใกล้ขั้วโลกให้ดูใหญ่เกินจริงมาก (เช่น กรีนแลนด์ดูใหญ่พอๆ กับแอฟริกา)",
+                explain: "เส้นโครงแผนที่เมอร์เคเตอร์รักษามุมและทิศทางได้แม่นยำ แต่พื้นที่ใกล้ขั้วโลกจะถูกยืดขยายขนาดผิดเพี้ยนจากความจริงอย่างมาก"
+            },
+            {
+                q: "ปัจจัยทางภูมิอากาศใดที่ทำให้สถานการณ์ฝุ่นละอองขนาดเล็ก 'PM2.5' ในกรุงเทพฯ และภาคเหนือมักทวีความรุนแรงในช่วงฤดูหนาว",
+                topic: "ปัญหาสิ่งแวดล้อมร่วมสมัย",
+                options: [
+                    "พายุไต้ฝุ่นพัดกระหน่ำอย่างต่อเนื่องตลอดฤดูหนาว",
+                    "ภาวะอากาศปิดและอุณหภูมิผกผัน (Temperature Inversion) ทำให้ฝุ่นไม่ลอยตัวกระจายขึ้นด้านบน",
+                    "ความชื้นสัมพัทธ์สูงถึง 100% ทำให้ฝุ่นละอองแตกตัวเพิ่มขึ้น",
+                    "ลมมรสุมตะวันตกเฉียงใต้พัดพาฝุ่นจากมหาสมุทรอินเดียเข้ามา"
+                ],
+                ans: "ภาวะอากาศปิดและอุณหภูมิผกผัน (Temperature Inversion) ทำให้ฝุ่นไม่ลอยตัวกระจายขึ้นด้านบน",
+                explain: "ช่วงฤดูหนาวอากาศเย็นใกล้พื้นดินถูกทับด้วยชั้นอากาศอุ่นด้านบน (ฝาชีครอบ) ทำให้ฝุ่นควันจากการจราจรและการเผาไหม้สะสมตัวไม่ฟุ้งกระจาย"
+            },
+            {
+                q: "ตามแนวคิด 'การพัฒนาที่ยั่งยืน' (SDGs ของสหประชาชาติ) ข้อใดสะท้อนหลักการพัฒนาที่สมดุลครบทั้ง 3 มิติ (เศรษฐกิจ สังคม สิ่งแวดล้อม)",
+                topic: "สิ่งแวดล้อมและการพัฒนาที่ยั่งยืน",
+                options: [
+                    "เร่งขยายโรงงานอุตสาหกรรมโดยไม่บำบัดน้ำเสียเพื่อเพิ่ม GDP ให้เร็วที่สุด",
+                    "ส่งเสริมการท่องเที่ยวเชิงนิเวศที่สร้างรายได้ให้ชุมชนและอนุรักษ์ป่าชายเลนควบคู่กัน",
+                    "ห้ามประชาชนใช้ทรัพยากรธรรมชาติทุกชนิดอย่างเด็ดขาดแม้เพื่อการยังชีพ",
+                    "นำเข้าสินค้าอุปโภคบริโภคทั้งหมดจากต่างประเทศเพื่อลดการผลิตในประเทศ"
+                ],
+                ans: "ส่งเสริมการท่องเที่ยวเชิงนิเวศที่สร้างรายได้ให้ชุมชนและอนุรักษ์ป่าชายเลนควบคู่กัน",
+                explain: "การพัฒนาที่ยั่งยืนต้องสร้างสมดุลทั้งเศรษฐกิจ (รายได้ชุมชน) สังคม (การมีส่วนร่วม/คุณภาพชีวิต) และสิ่งแวดล้อม (อนุรักษ์ทรัพยากรเพื่อคนรุ่นหลัง)"
+            }
+        ]
     }
 };

@@ -993,7 +993,8 @@
                     <select id="question-limit-select">
                         <option value="5">5 ข้อ (วอร์มอัพ)</option>
                         <option value="10">10 ข้อ (สปีดเทสต์)</option>
-                        <option value="ALL" selected>ALL (ครบทั้งชุด 15 ข้อ)</option>
+                        <option value="15">15 ข้อ (ชุดมาตรฐาน)</option>
+                        <option value="ALL" selected>ALL (ครบทั้งชุด)</option>
                     </select>
                 </div>
                 <div>
@@ -1029,6 +1030,7 @@
                     <option value="20">Mini Mock 20 ข้อ (20 นาที)</option>
                     <option value="30" selected>Standard Mock 30 ข้อ (35 นาที)</option>
                     <option value="50">Full Mock 50 ข้อ (60 นาที)</option>
+                    <option value="TU_ART_LANG_80">🌸 TU ศิลป์-ภาษา 80 ข้อ (อังกฤษ 40 / ไทย 20 / สังคม 20 — 90 นาที)</option>
                 </select>
                 <button class="btn-mock" onclick="startMockExam()">🚀 START MOCK EXAM</button>
             </div>
@@ -1456,9 +1458,11 @@
     function startMockExam() {
         if (!requirePlayerName()) return;
 
-        const mockTrackKey = selectedTrack === "all" ? "sci-math" : selectedTrack;
+        const mockSizeRaw = document.getElementById("mock-size-select").value;
+        const isArtLang80 = mockSizeRaw === "TU_ART_LANG_80";
+
+        const mockTrackKey = isArtLang80 ? "art-lang" : (selectedTrack === "all" ? "sci-math" : selectedTrack);
         const trackInfo = examTracks[mockTrackKey];
-        const mockSize = parseInt(document.getElementById("mock-size-select").value, 10);
 
         // รวบรวมข้อสอบแยกตามแต่ละวิชาในสายการเรียนเพื่อให้สัดส่วนกระจายครบทุกวิชา
         const poolsBySubject = {};
@@ -1476,28 +1480,42 @@
             }
         });
 
-        const subjectsList = trackInfo.subjects;
-        const basePerSubj = Math.floor(mockSize / subjectsList.length);
-        let remainder = mockSize % subjectsList.length;
-
         let picked = [];
-        subjectsList.forEach(s => {
-            const shuffledPool = shuffleArray(poolsBySubject[s]);
-            const quota = basePerSubj + (remainder > 0 ? 1 : 0);
-            if (remainder > 0) remainder--;
-            picked.push(...shuffledPool.slice(0, quota));
-        });
+        let mockTimeMinutes = 35;
 
-        // จัดเรียงตามกลุ่มวิชาเหมือนข้อสอบจริง หรือสุ่มในแต่ละวิชาแล้วต่อกันเป็นชุดวิชา
-        const mockTimeMinutes = mockSize === 20 ? 20 : (mockSize === 30 ? 35 : 60);
+        if (isArtLang80) {
+            // สัดส่วนสอบจริงสายศิลป์-ภาษา: อังกฤษ 40 / ไทย 20 / สังคม 20
+            const quotas = { english: 40, thai: 20, social: 20 };
+            Object.entries(quotas).forEach(([subj, quota]) => {
+                picked.push(...shuffleArray(poolsBySubject[subj] || []).slice(0, quota));
+            });
+            mockTimeMinutes = 90;
+        } else {
+            const mockSize = parseInt(mockSizeRaw, 10);
+            const subjectsList = trackInfo.subjects;
+            const basePerSubj = Math.floor(mockSize / subjectsList.length);
+            let remainder = mockSize % subjectsList.length;
+
+            subjectsList.forEach(s => {
+                const shuffledPool = shuffleArray(poolsBySubject[s]);
+                const quota = basePerSubj + (remainder > 0 ? 1 : 0);
+                if (remainder > 0) remainder--;
+                picked.push(...shuffledPool.slice(0, quota));
+            });
+            mockTimeMinutes = mockSize === 20 ? 20 : (mockSize === 30 ? 35 : 60);
+        }
 
         activeSession = {
             type: 'mock',
             mockTrackKey: mockTrackKey,
-            mockSize: mockSize,
+            mockSize: picked.length,
             mode: 'exam',
-            title: `🔥 TU MOCK EXAM (${trackInfo.shortLabel} • ${picked.length} ข้อ)`,
-            categoryForSheet: `TU Mock Exam [${trackInfo.shortLabel}] (${picked.length} ข้อ)`,
+            title: isArtLang80
+                ? `🌸 TU MOCK ศิลป์-ภาษา (${picked.length} ข้อ: อังกฤษ 40 / ไทย 20 / สังคม 20)`
+                : `🔥 TU MOCK EXAM (${trackInfo.shortLabel} • ${picked.length} ข้อ)`,
+            categoryForSheet: isArtLang80
+                ? `TU Mock ศิลป์-ภาษา (80 ข้อ)`
+                : `TU Mock Exam [${trackInfo.shortLabel}] (${picked.length} ข้อ)`,
             recommendedSeconds: mockTimeMinutes * 60,
             trackLabel: trackInfo.shortLabel
         };
