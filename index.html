@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 TU 8-BIT ACADEMY — ระบบติว & จำลองสอบเข้า รร.เตรียมอุดมศึกษา</title>
+    <!-- Google Fonts: Press Start 2P & Chakra Petch for 8-Bit Feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- คลังข้อสอบแนวเตรียมอุดมศึกษา -->
+    <script src="questions.js"></script>
+    <style>
+        :root {
+            /* 🌸 TRIAM UDOM 8-BIT THEME (DARK MODE — PINK & ROYAL NAVY) */
+            --bg-color: #120f1e;         /* กรมท่าอมม่วงเข้ม */
+            --card-bg: #1b162d;          /* พื้นการ์ดหลัก */
+            --card-sub-bg: #251e3d;      /* พื้นการ์ดย่อย */
+            --nav-bg: #312752;           /* พื้นแถบเครื่องมือ */
+            --text-color: #fff6fa;       /* ขาวอมชมพูอ่อน อ่านสบายตา */
+            --text-muted: #c2b5d6;       /* ม่วงเทาอ่อน */
+            --border-color: #ff4d94;     /* ชมพูเตรียมอุดมฯ สดชัด */
+            --header-color: #ff66a3;     /* ชมพูนีออน */
+            --box-shadow: 6px 6px 0px #ff4d94;
+
+            /* 🎨 สีเน้นสไตล์ 8-Bit เตรียมอุดมฯ */
+            --tu-pink: #ff4d94;          /* ชมพูประจำ รร.เตรียมอุดมฯ */
+            --tu-pink-soft: rgba(255, 77, 148, 0.16);
+            --pixel-red: #ff5c77;        /* แดงอมชมพู (ผิด / ออก) */
+            --pixel-yellow: #ffd166;     /* ทองพระเกี้ยว */
+            --pixel-cyan: #7dd3fc;       /* ฟ้าสว่าง */
+            --pixel-green: #4ade80;      /* เขียวมิ้นต์ (ถูก / เริ่ม) */
+            --pixel-purple: #f472b6;     /* ชมพูพาสเทลสด */
+            --hard-shadow: #090612;
+        }
+
+        [data-theme="light"] {
+            /* 🌸 TRIAM UDOM 8-BIT THEME (LIGHT MODE — SAKURA WHITE & DEEP PINK) */
+            --bg-color: #fff3f8;         /* ชมพูอ่อนซากุระ */
+            --card-bg: #ffffff;          /* ขาวบริสุทธิ์ */
+            --card-sub-bg: #fff8fb;      /* ขาวอมชมพูเนียน */
+            --nav-bg: #ffe4f0;           /* ชมพูพาสเทล */
+            --text-color: #1f1429;       /* ม่วงกรมท่าเข้ม อ่านชัดมาก */
+            --text-muted: #645375;       /* ม่วงเทาเข้ม */
+            --border-color: #d61f69;     /* ชมพูบานเย็นเข้ม */
+            --header-color: #d61f69;     /* ชมพูเข้ม */
+            --box-shadow: 6px 6px 0px #d61f69;
+
+            /* 🎨 สีเน้นสำหรับ Light Mode */
+            --tu-pink: #d61f69;
+            --tu-pink-soft: rgba(214, 31, 105, 0.1);
+            --pixel-red: #dc2626;
+            --pixel-yellow: #b45309;     /* ทองเข้ม อ่านชัดบนพื้นขาว */
+            --pixel-cyan: #0369a1;
+            --pixel-green: #15803d;
+            --pixel-purple: #be185d;
+            --hard-shadow: #1f1429;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                linear-gradient(0deg, rgba(255, 77, 148, 0.06) 50%, transparent 50%),
+                radial-gradient(circle at top right, rgba(255, 77, 148, 0.14), transparent 45%);
+            background-size: 100% 4px, 100% 100%;
+            margin: 0;
+            padding: 18px;
+            color: var(--text-color);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .pixel-font {
+            font-family: 'Press Start 2P', 'Chakra Petch', cursive;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 28px;
+            border: 4px solid var(--border-color);
+            box-shadow: var(--box-shadow);
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--nav-bg);
+            border: 3px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 14px;
+            cursor: pointer;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 3px 3px 0px var(--hard-shadow);
+            z-index: 10;
+        }
+        .theme-toggle:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0px 0px 0px var(--hard-shadow);
+        }
+
+        .page { display: none; }
+        .active-page { display: block; animation: pixelFade 0.2s steps(4); }
+
+        @keyframes pixelFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* HEADER */
+        .main-header {
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 4px dashed var(--border-color);
+            padding: 10px 0 20px 0;
+        }
+        .tu-badge {
+            display: inline-block;
+            background: var(--tu-pink);
+            color: #fff;
+            padding: 5px 14px;
+            border: 3px solid var(--hard-shadow);
+            box-shadow: 3px 3px 0px var(--hard-shadow);
+            font-size: 0.82rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .main-header h1 {
+            color: var(--header-color);
+            margin: 0 0 12px 0;
+            font-size: 1.75rem;
+            line-height: 1.4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px var(--hard-shadow);
+        }
+        [data-theme="light"] .main-header h1 {
+            text-shadow: 2px 2px 0px rgba(214, 31, 105, 0.22);
+        }
+        .main-header p {
+            color: var(--pixel-yellow);
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: bold;
+        }
+
+        /* PLAYER & CONFIG BOX */
+        .user-name-box {
+            background: var(--card-sub-bg);
+            border: 4px solid var(--border-color);
+            padding: 20px;
+            margin-bottom: 22px;
+            box-shadow: 4px 4px 0px var(--hard-shadow);
+        }
+        .user-name-box label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+            color: var(--pixel-yellow);
+            font-size: 0.95rem;
+        }
+        .user-name-box input, .user-name-box select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 3px solid var(--border-color);
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+            background: var(--card-bg);
+            color: var(--text-color);
+            outline: none;
+        }
+        .user-name-box input:focus, .user-name-box select:focus {
+            border-color: var(--pixel-yellow);
+        }
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        /* TRACK SELECTOR (สายการเรียนเตรียมอุดมฯ) */
+        .track-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .track-btn {
+            background: var(--card-sub-bg);
+            color: var(--text-color);
+            border: 3px solid var(--border-color);
+            padding: 12px;
+            cursor: pointer;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            text-align: left;
+            box-shadow: 4px 4px 0px var(--hard-shadow);
+            transition: transform 0.1s;
+        }
+        .track-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--hard-shadow);
+        }
+        .track-btn.active {
+            background: var(--tu-pink);
+            color: #fff;
+            border-color: var(--hard-shadow);
+        }
+        .track-btn .track-name {
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .track-btn .track-sub {
+            font-size: 0.8rem;
+            opacity: 0.88;
+            margin-top: 4px;
+        }
+
+        /* TU MOCK EXAM HERO BANNER */
+        .mock-banner {
+            background: linear-gradient(135deg, var(--nav-bg) 0%, var(--card-sub-bg) 100%);
+            border: 4px solid var(--pixel-yellow);
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 6px 6px 0px var(--hard-shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .mock-banner-info {
+            flex: 1 1 320px;
+        }
+        .mock-banner-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--pixel-yellow);
+            margin: 0 0 6px 0;
+        }
+        .mock-banner-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+        .mock-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .mock-controls select {
+            padding: 11px 12px;
+            border: 3px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .btn-mock {
+            padding: 12px 20px;
+            background: var(--tu-pink);
+            color: #fff;
+            border: 3px solid var(--hard-shadow);
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--hard-shadow);
+            text-transform: uppercase;
+        }
+        .btn-mock:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px var(--hard-shadow);
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--tu-pink);
+            color: #fff;
+            padding: 14px;
+            border: 3px solid var(--hard-shadow);
+            box-shadow: 4px 4px 0px var(--hard-shadow);
+            text-align: center;
+            font-weight: bold;
+        }
+        .stat-card.gold { background: #ffd166; color: #1a1026; }
+        .stat-card.mint { background: #4ade80; color: #0f1f14; }
+        .stat-card.sky { background: #38bdf8; color: #0b1a29; }
+        .stat-number { font-size: 1.6rem; font-weight: bold; margin-top: 6px; font-family: 'Press Start 2P', monospace; }
+        .stat-label { font-size: 0.85rem; text-transform: uppercase; }
+
+        /* SUBJECT FILTER PILLS */
+        .section-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--pixel-yellow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+        }
+        .subject-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .subject-pill {
+            background: var(--nav-bg);
+            color: var(--text-color);
+            border: 3px solid var(--border-color);
+            padding: 7px 14px;
+            cursor: pointer;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 0.92rem;
+            box-shadow: 3px 3px 0px var(--hard-shadow);
+        }
+        .subject-pill.active {
+            background: var(--pixel-yellow);
+            color: #1a1026;
+            border-color: var(--hard-shadow);
+        }
+        [data-theme="light"] .subject-pill.active {
+            background: #ffd166;
+            color: #1a1026;
+        }
+
+        /* SUBJECT CARDS GRID */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 18px;
+        }
+        .subject-card {
+            background: var(--card-sub-bg);
+            border: 3px solid var(--border-color);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 5px 5px 0px var(--hard-shadow);
+            transition: transform 0.1s;
+        }
+        .subject-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px var(--hard-shadow);
+            border-color: var(--pixel-yellow);
+        }
+        .card-top-badges {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .subject-icon { font-size: 2.2rem; }
+        .subject-tag {
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            background: var(--tu-pink-soft);
+            border: 2px solid var(--border-color);
+            color: var(--header-color);
+        }
+        .subject-title { font-size: 1.12rem; font-weight: bold; margin-bottom: 8px; color: var(--text-color); }
+        .subject-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px; flex-grow: 1; line-height: 1.45; }
+        .track-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .track-mini-tag {
+            font-size: 0.75rem;
+            padding: 2px 7px;
+            background: var(--nav-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+        .subject-meta {
+            font-size: 0.84rem;
+            color: var(--pixel-yellow);
+            font-weight: bold;
+            margin-bottom: 12px;
+            background: var(--nav-bg);
+            padding: 5px 10px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .btn-start {
+            width: 100%;
+            padding: 10px 8px;
+            background: var(--tu-pink);
+            color: #fff;
+            border: 3px solid var(--hard-shadow);
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--hard-shadow);
+        }
+        .btn-start.practice {
+            background: #4ade80;
+            color: #0e1f14;
+        }
+        .btn-start:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--hard-shadow);
+        }
+
+        /* QUIZ TOP BAR (STICKY) */
+        .quiz-top-bar {
+            position: sticky;
+            top: 8px;
+            z-index: 20;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            background: var(--nav-bg);
+            padding: 12px 16px;
+            border: 3px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--hard-shadow);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .quiz-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .mode-pill {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border: 2px solid var(--hard-shadow);
+            background: var(--tu-pink);
+            color: #fff;
+        }
+        .mode-pill.practice {
+            background: #4ade80;
+            color: #0f1f14;
+        }
+        .btn-back {
+            background: var(--pixel-red);
+            color: #fff;
+            border: 3px solid var(--hard-shadow);
+            padding: 8px 14px;
+            cursor: pointer;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            box-shadow: 3px 3px 0px var(--hard-shadow);
+        }
+        .btn-back:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--hard-shadow);
+        }
+
+        /* TIMER */
+        .timer-display {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.88rem;
+            background: #0d0a17;
+            color: #ffd166;
+            padding: 8px 12px;
+            border: 3px solid #ffd166;
+            box-shadow: 2px 2px 0px #000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .timer-warning {
+            color: #ff4d6d !important;
+            border-color: #ff4d6d !important;
+            animation: pulse 0.5s infinite alternate;
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            width: 100%;
+            background-color: var(--nav-bg);
+            border: 3px solid var(--border-color);
+            height: 16px;
+            margin-bottom: 16px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--tu-pink), #ffd166);
+            width: 0%;
+            transition: width 0.2s steps(5);
+        }
+
+        /* QUESTION NAVIGATOR */
+        .navigator-panel {
+            background: var(--card-sub-bg);
+            border: 3px solid var(--border-color);
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            box-shadow: 4px 4px 0px var(--hard-shadow);
+        }
+        .navigator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .navigator-title {
+            font-weight: bold;
+            color: var(--pixel-yellow);
+            font-size: 0.95rem;
+        }
+        .nav-filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .nav-filter-btn {
+            background: var(--nav-bg);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            padding: 4px 10px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .nav-filter-btn.active {
+            background: var(--tu-pink);
+            color: #fff;
+        }
+        .navigator-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        .nav-num-btn {
+            width: 38px;
+            height: 36px;
+            border: 2px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 2px 2px 0px var(--hard-shadow);
+        }
+        .nav-num-btn.answered {
+            background: var(--tu-pink);
+            color: #fff;
+            border-color: var(--hard-shadow);
+        }
+        .nav-num-btn.flagged {
+            border: 3px solid #ffd166;
+            box-shadow: 0 0 0 1px #000;
+        }
+        .nav-num-btn.flagged::after {
+            content: "🚩";
+            position: absolute;
+            top: -8px;
+            right: -6px;
+            font-size: 0.68rem;
+        }
+        .nav-num-btn.graded-correct {
+            background: #22c55e;
+            color: #091a0f;
+            border-color: var(--hard-shadow);
+        }
+        .nav-num-btn.graded-wrong {
+            background: #ef4444;
+            color: #fff;
+            border-color: var(--hard-shadow);
+        }
+        .navigator-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .legend-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--hard-shadow);
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        /* QUESTION CARD */
+        .question-card {
+            background: var(--card-sub-bg);
+            border: 3px solid var(--border-color);
+            padding: 20px;
+            margin-top: 18px;
+            box-shadow: 4px 4px 0px var(--hard-shadow);
+            scroll-margin-top: 105px;
+        }
+        .question-card.highlight-jump {
+            animation: cardJump 0.7s ease;
+        }
+        @keyframes cardJump {
+            0% { border-color: #ffd166; box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.5); }
+            100% { border-color: var(--border-color); }
+        }
+        .question-card.flagged-card {
+            border-color: #ffd166;
+        }
+        .question-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .q-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .q-subject-badge {
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            background: var(--tu-pink);
+            color: #fff;
+            border: 2px solid var(--hard-shadow);
+        }
+        .q-topic-badge {
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            background: var(--nav-bg);
+            color: var(--text-muted);
+            border: 2px solid var(--border-color);
+        }
+        .btn-flag {
+            background: var(--nav-bg);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            padding: 4px 10px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.82rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-flag.active {
+            background: #ffd166;
+            color: #1a1026;
+            border-color: var(--hard-shadow);
+        }
+        .question-title {
+            font-weight: bold;
+            font-size: 1.12rem;
+            margin-bottom: 14px;
+            color: var(--text-color);
+            line-height: 1.55;
+        }
+        .options-group { display: flex; flex-direction: column; gap: 10px; }
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px;
+            border: 3px solid var(--border-color);
+            background: var(--card-bg);
+            font-weight: 600;
+            line-height: 1.45;
+        }
+        .option-label:hover {
+            border-color: var(--pixel-yellow);
+            background-color: var(--nav-bg);
+        }
+        .option-label:has(input:disabled) {
+            cursor: default;
+            opacity: 0.88;
+        }
+        .option-label:has(input:disabled):hover {
+            border-color: var(--border-color);
+            background-color: var(--card-bg);
+        }
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.35);
+            accent-color: var(--tu-pink);
+            flex-shrink: 0;
+        }
+
+        /* PRACTICE CHECK BUTTON */
+        .practice-check-row {
+            margin-top: 12px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .btn-check-single {
+            background: #4ade80;
+            color: #0e1f14;
+            border: 3px solid var(--hard-shadow);
+            padding: 8px 16px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--hard-shadow);
+        }
+        .btn-check-single:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        /* SCRATCHPAD CANVAS */
+        .scratchpad-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .pen-colors {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .pen-color-btn {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #000;
+            cursor: pointer;
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: #ffd166;
+            color: #1a1026;
+            border: 4px solid var(--hard-shadow);
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.25rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 28px;
+            box-shadow: 5px 5px 0px var(--hard-shadow);
+            text-transform: uppercase;
+        }
+        .submit-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px var(--hard-shadow);
+        }
+
+        /* EXPLANATION BOX */
+        .explanation {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            border: 3px solid var(--border-color);
+            font-size: 0.98rem;
+            line-height: 1.55;
+        }
+        .correct-ans { background-color: rgba(74, 222, 128, 0.14); color: var(--pixel-green); border-color: var(--pixel-green); }
+        .wrong-ans { background-color: rgba(255, 92, 119, 0.14); color: var(--pixel-red); border-color: var(--pixel-red); }
+        .exp-header { font-weight: bold; margin-bottom: 5px; }
+
+        /* RESULT & ANALYTICS */
+        #result-box {
+            display: none;
+            margin-top: 28px;
+            padding: 24px;
+            text-align: center;
+            background-color: var(--card-sub-bg);
+            border: 4px solid var(--tu-pink);
+            box-shadow: 6px 6px 0px var(--hard-shadow);
+        }
+        #result-score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--pixel-green);
+            font-family: 'Press Start 2P', monospace;
+            margin: 14px 0;
+        }
+        .analytics-box {
+            margin-top: 18px;
+            padding: 18px;
+            background: var(--card-bg);
+            border: 3px dashed var(--border-color);
+            text-align: left;
+        }
+        .subject-bar-row {
+            margin-bottom: 12px;
+        }
+        .subject-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+        .subject-bar-track {
+            width: 100%;
+            height: 16px;
+            background: var(--nav-bg);
+            border: 2px solid var(--border-color);
+        }
+        .subject-bar-fill {
+            height: 100%;
+            background: var(--tu-pink);
+            transition: width 0.3s;
+        }
+        .weak-topics-box {
+            margin-top: 14px;
+            padding: 12px;
+            background: var(--card-sub-bg);
+            border-left: 4px solid var(--pixel-yellow);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+        .save-status {
+            margin-top: 15px;
+            padding: 12px;
+            border: 3px solid var(--border-color);
+            font-weight: bold;
+        }
+
+        /* LEADERBOARD & PERSONAL GOOGLE SHEETS STATS */
+        .leaderboard-container {
+            margin-top: 34px;
+            background: var(--card-sub-bg);
+            padding: 20px;
+            border: 4px solid var(--border-color);
+            box-shadow: 6px 6px 0px var(--hard-shadow);
+        }
+        .lb-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .lb-tab-btn {
+            background: var(--nav-bg);
+            color: var(--text-color);
+            border: 3px solid var(--border-color);
+            padding: 8px 14px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--hard-shadow);
+        }
+        .lb-tab-btn.active {
+            background: var(--tu-pink);
+            color: #fff;
+            border-color: var(--hard-shadow);
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+            min-width: 520px;
+        }
+        .leaderboard-table th {
+            padding: 11px 10px;
+            border-bottom: 4px solid var(--border-color);
+            color: var(--pixel-yellow);
+            text-transform: uppercase;
+        }
+        .leaderboard-table td {
+            padding: 11px 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .personal-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .personal-mini-card {
+            background: var(--card-bg);
+            border: 3px solid var(--border-color);
+            padding: 12px;
+            text-align: center;
+        }
+        .personal-mini-val {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.2rem;
+            color: var(--header-color);
+            margin-top: 6px;
+        }
+
+        .blink {
+            animation: blinker 1.2s steps(2, start) infinite;
+        }
+        @keyframes blinker {
+            to { opacity: 0.2; }
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 10px; }
+            .container { padding: 16px; }
+            .theme-toggle { position: static; margin-left: auto; margin-bottom: 10px; }
+            .main-header h1 { font-size: 1.25rem; }
+            .card-actions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-icon">🌙</span> <span id="theme-text">DARK MODE</span>
+    </button>
+
+    <div class="main-header">
+        <div class="tu-badge">🌸 TRIAM UDOM SUKSA ENTRANCE PREP • M.4 🌸</div>
+        <h1 class="pixel-font">🎓 TU 8-BIT ACADEMY 👾</h1>
+        <p class="blink">&gt;&gt; คลังข้อสอบ 5 วิชาหลัก &amp; สนามจำลองสอบเข้า รร.เตรียมอุดมศึกษา &lt;&lt;</p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DASHBOARD PAGE                                                        -->
+    <!-- ===================================================================== -->
+    <div id="dashboard-page" class="page active-page">
+        <!-- กล่องกรอกชื่อผู้เข้าสอบและการตั้งค่า -->
+        <div class="user-name-box">
+            <label for="student-name">🕹️ CANDIDATE NAME (ชื่อผู้เข้าสอบ — ใช้เชื่อมสถิติส่วนตัวบน Google Sheets):</label>
+            <input type="text" id="student-name" placeholder="กรอกชื่อเล่นหรือรหัสผู้สอบ เช่น NONG_TU89..." oninput="handleNameChange()" />
+
+            <div class="config-grid">
+                <div>
+                    <label for="quiz-mode-select">🎮 DEFAULT MODE (โหมดทำข้อสอบ):</label>
+                    <select id="quiz-mode-select">
+                        <option value="exam" selected>📝 EXAM SIMULATION (จำลองสอบจริง — จับเวลา/ส่งทีเดียว)</option>
+                        <option value="practice">💡 PRACTICE MODE (ฝึกทำ — เฉลยทันทีทีละข้อ)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="question-limit-select">🔀 QUESTIONS LIMIT (จำนวนข้อต่อชุด):</label>
+                    <select id="question-limit-select">
+                        <option value="5">5 ข้อ (วอร์มอัพ)</option>
+                        <option value="10">10 ข้อ (สปีดเทสต์)</option>
+                        <option value="ALL" selected>ALL (ครบทั้งชุด 15 ข้อ)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="timer-select">⏱️ TIMER SETTING (เวลาทำข้อสอบ):</label>
+                    <select id="timer-select">
+                        <option value="AUTO" selected>AUTO (เวลาแนะนำตามชุดสอบ)</option>
+                        <option value="0">UNLIMITED (ไม่จำกัดเวลา)</option>
+                        <option value="60">60 วินาที / ข้อ</option>
+                        <option value="90">90 วินาที / ข้อ</option>
+                        <option value="900">15 นาทีรวม</option>
+                        <option value="1800">30 นาทีรวม</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- เลือกสายการเรียน รร.เตรียมอุดมศึกษา -->
+        <div class="section-header-row">
+            <h2 class="section-title">🌸 SELECT TU TRACK (เลือกสายการเรียนเตรียมอุดมฯ)</h2>
+        </div>
+        <div class="track-selector" id="track-selector"></div>
+
+        <!-- TU MOCK EXAM HERO BANNER -->
+        <div class="mock-banner">
+            <div class="mock-banner-info">
+                <h3 class="mock-banner-title" id="mock-banner-title">🔥 TU MOCK EXAM — จำลองสอบจริงรวมวิชา</h3>
+                <p class="mock-banner-desc" id="mock-banner-desc">
+                    สุ่มข้อสอบคละครบทุกวิชาตามสายการเรียน พร้อมจับเวลา แถบนำทางเลขข้อ ปักธงข้อไม่มั่นใจ และวิเคราะห์จุดอ่อนรายวิชา
+                </p>
+            </div>
+            <div class="mock-controls">
+                <select id="mock-size-select">
+                    <option value="20">Mini Mock 20 ข้อ (20 นาที)</option>
+                    <option value="30" selected>Standard Mock 30 ข้อ (35 นาที)</option>
+                    <option value="50">Full Mock 50 ข้อ (60 นาที)</option>
+                </select>
+                <button class="btn-mock" onclick="startMockExam()">🚀 START MOCK EXAM</button>
+            </div>
+        </div>
+
+        <!-- สถิติคลังข้อสอบ -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">ACTIVE TRACK</div>
+                <div class="stat-number" id="stat-active-track" style="font-size: 0.95rem; margin-top: 12px;">ALL TRACKS</div>
+            </div>
+            <div class="stat-card gold">
+                <div class="stat-label">EXAM SETS</div>
+                <div class="stat-number" id="total-subjects">0</div>
+            </div>
+            <div class="stat-card mint">
+                <div class="stat-label">TOTAL QUESTS</div>
+                <div class="stat-number" id="total-questions">0</div>
+            </div>
+            <div class="stat-card sky">
+                <div class="stat-label">EXAM SYSTEM</div>
+                <div class="stat-number" style="font-size: 0.9rem; margin-top: 12px;">TU PREP</div>
+            </div>
+        </div>
+
+        <!-- กรองตามรายวิชา -->
+        <div class="section-header-row">
+            <h2 class="section-title">📚 SELECT SUBJECT STAGE (เลือกฝึกตามรายวิชา)</h2>
+        </div>
+        <div class="subject-pills" id="subject-pills"></div>
+        <div class="subjects-grid" id="subjects-grid"></div>
+
+        <!-- LEADERBOARD + PERSONAL ANALYTICS (GOOGLE SHEETS) -->
+        <div class="leaderboard-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                <div class="lb-tabs" style="margin-bottom: 0;">
+                    <button class="lb-tab-btn active" id="tab-hall-btn" onclick="switchStatsTab('hall')">🏆 TU HALL OF FAME (TOP 10)</button>
+                    <button class="lb-tab-btn" id="tab-personal-btn" onclick="switchStatsTab('personal')">📊 สถิติส่วนตัว (GOOGLE SHEETS)</button>
+                </div>
+
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <select id="leaderboard-filter" onchange="renderLeaderboardTable()" style="padding: 8px; border: 3px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-family: 'Chakra Petch', sans-serif; font-weight:bold; max-width: 260px;">
+                        <option value="ALL">🌐 ALL STAGES</option>
+                    </select>
+                    <button onclick="loadLeaderboard()" style="padding: 8px 12px; background: #ffd166; color: #1a1026; border: 3px solid var(--hard-shadow); cursor: pointer; font-family: 'Chakra Petch', sans-serif; font-weight:bold;">🔄 REFRESH</button>
+                </div>
+            </div>
+
+            <!-- TAB 1: TOP 10 LEADERBOARD -->
+            <div id="panel-hall" class="table-wrap">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">RANK</th>
+                            <th>CANDIDATE</th>
+                            <th>EXAM STAGE</th>
+                            <th style="text-align: center;">SCORE</th>
+                            <th style="text-align: right;">%</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 20px; color: var(--text-muted);">⏳ LOADING HIGH SCORES...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- TAB 2: PERSONAL STATS FROM GOOGLE SHEETS -->
+            <div id="panel-personal" style="display: none;">
+                <div id="personal-stats-content" style="color: var(--text-muted); padding: 12px 0;">
+                    กรุณากรอกชื่อผู้เข้าสอบด้านบน เพื่อดูสถิติพัฒนาการส่วนตัวที่บันทึกไว้บน Google Sheets
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- QUIZ / MOCK EXAM PAGE                                                 -->
+    <!-- ===================================================================== -->
+    <div id="quiz-page" class="page">
+        <div class="quiz-top-bar">
+            <button class="btn-back" onclick="exitStage()">◄ EXIT STAGE</button>
+
+            <div class="quiz-title-group">
+                <span id="current-mode-pill" class="mode-pill">📝 EXAM MODE</span>
+                <h2 id="current-quiz-title" style="margin:0; font-size:1.08rem; color:var(--pixel-yellow);">STAGE...</h2>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <div id="answered-counter" style="font-weight: bold; font-size: 0.9rem; color: var(--text-color);">
+                    ทำแล้ว 0/0
+                </div>
+                <div id="timer-box" class="timer-display" style="display: none;">
+                    ⏳ <span id="timer-label">TIME:</span> <span id="time-remaining">00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <!-- QUESTION NAVIGATOR PANEL -->
+        <div class="navigator-panel" id="navigator-panel">
+            <div class="navigator-header">
+                <span class="navigator-title">🧭 QUESTION NAVIGATOR (กดเลขข้อเพื่อข้ามไปยังข้อนั้น)</span>
+                <div class="nav-filter-group">
+                    <button type="button" class="nav-filter-btn active" id="nav-filter-all" onclick="setNavigatorFilter('all')">ทั้งหมด</button>
+                    <button type="button" class="nav-filter-btn" id="nav-filter-unanswered" onclick="setNavigatorFilter('unanswered')">ยังไม่ทำ</button>
+                    <button type="button" class="nav-filter-btn" id="nav-filter-flagged" onclick="setNavigatorFilter('flagged')">ปักธง 🚩 (<span id="flag-count">0</span>)</button>
+                </div>
+            </div>
+            <div class="navigator-grid" id="navigator-grid"></div>
+            <div class="navigator-legend">
+                <span><span class="legend-dot" style="background: var(--card-bg);"></span>ยังไม่ทำ</span>
+                <span><span class="legend-dot" style="background: var(--tu-pink);"></span>ทำแล้ว</span>
+                <span><span class="legend-dot" style="background: var(--card-bg); border-color: #ffd166;"></span>🚩 ปักธงไม่มั่นใจ</span>
+                <span><span class="legend-dot" style="background: #22c55e;"></span>ตอบถูก</span>
+                <span><span class="legend-dot" style="background: #ef4444;"></span>ตอบผิด</span>
+            </div>
+        </div>
+
+        <form id="quiz-form">
+            <div id="quiz-container"></div>
+            <button type="button" class="submit-btn" id="submit-btn" onclick="handleSubmitClick()">⚔️ SUBMIT EXAM &amp; ANALYZE</button>
+        </form>
+
+        <div id="result-box">
+            <h2 class="pixel-font" id="result-heading" style="color: var(--pixel-yellow); font-size: 1.35rem;">EXAM COMPLETE!</h2>
+            <div id="result-score">0 / 0</div>
+            <p id="result-text" style="font-size:1.15rem; margin-top:8px; font-weight:bold;"></p>
+
+            <!-- วิเคราะห์ผลคะแนนรายวิชาและหัวข้อจุดอ่อน -->
+            <div id="analytics-container" class="analytics-box"></div>
+
+            <!-- สถานะการบันทึกขึ้น Google Sheets -->
+            <div id="save-status" class="save-status" style="display:none;"></div>
+
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+                <button class="btn-back" style="background: #4ade80; color:#0e1f14; font-size:1rem; padding:12px 22px;" onclick="retryCurrentStage()">🔄 ทำใหม่อีกครั้ง</button>
+                <button class="btn-back" style="background: var(--tu-pink); color:#fff; font-size:1rem; padding:12px 22px;" onclick="exitStage()">🏠 กลับหน้าเลือกวิชา</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 🌸 URL เว็บแอปจาก Google Sheet ใหม่ของ TU 8-Bit Academy
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxefOSxzDDlhEd0ZGO9nDa6zye-GvEg5-rRk9xDi0q5gvu27-PXMBB-NVF-UGNg2EcwWg/exec';
+
+    function isGoogleSheetConfigured() {
+        return Boolean(
+            GOOGLE_SCRIPT_URL &&
+            GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/macros/s/') &&
+            !GOOGLE_SCRIPT_URL.includes('PASTE_YOUR_NEW_TU')
+        );
+    }
+
+    let selectedTrack = "all";        // all | sci-math | art-math | art-lang
+    let selectedSubjectFilter = "all"; // all | math | science | english | thai | social
+    let activeStatsTab = "hall";       // hall | personal
+
+    let activeSession = null;         // { type: 'single'|'mock', subjectKey, mockSize, mode, title, categoryForSheet, recommendedSeconds }
+    let currentShuffledQuestions = [];
+    let flaggedSet = new Set();
+    let checkedPracticeSet = new Set();
+    let navigatorFilter = "all";
+    let isQuizSubmitted = false;
+
+    let rawLeaderboardData = [];
+    let canvasPenColors = {};
+
+    // ระบบจับเวลา
+    let timerInterval = null;
+    let timeRemaining = 0;
+    let isTimeUp = false;
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function hasOrderDependentOption(options) {
+        const pattern = /(ถูกทุกข้อ|ผิดทุกข้อ|ไม่มีข้อถูก|ไม่มีคำตอบที่ถูก|ถูกทั้งข้อ|ผิดทั้งข้อ|ทั้งข้อ\s*[1-4ก-ง])/;
+        return options.some(opt => pattern.test(opt));
+    }
+
+    function shuffleArray(array) {
+        let arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    window.onload = function() {
+        applyAutoThemeByTime();
+        const savedName = sessionStorage.getItem('tu_student_name');
+        if (savedName) {
+            document.getElementById("student-name").value = savedName;
+        }
+        renderTrackSelector();
+        renderSubjectPills();
+        renderDashboard();
+        loadLeaderboard();
+    };
+
+    function handleNameChange() {
+        const val = document.getElementById("student-name").value;
+        sessionStorage.setItem('tu_student_name', val);
+        if (activeStatsTab === "personal") {
+            renderPersonalStats();
+        }
+    }
+
+    // =========================================================================
+    // THEME (AUTO DAY/NIGHT)
+    // =========================================================================
+    function applyAutoThemeByTime() {
+        const currentHour = new Date().getHours();
+        setTheme(currentHour >= 6 && currentHour < 18 ? 'light' : 'dark');
+    }
+
+    function setTheme(themeMode) {
+        const body = document.body;
+        const themeIcon = document.getElementById("theme-icon");
+        const themeText = document.getElementById("theme-text");
+
+        if (themeMode === 'light') {
+            body.setAttribute("data-theme", "light");
+            themeIcon.innerText = "☀️";
+            themeText.innerText = "LIGHT MODE";
+        } else {
+            body.removeAttribute("data-theme");
+            themeIcon.innerText = "🌙";
+            themeText.innerText = "DARK MODE";
+        }
+    }
+
+    function toggleTheme() {
+        const currentTheme = document.body.getAttribute("data-theme");
+        setTheme(currentTheme === "light" ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // DASHBOARD: TRACKS, SUBJECT PILLS & STAGE CARDS
+    // =========================================================================
+    function renderTrackSelector() {
+        const container = document.getElementById("track-selector");
+        container.innerHTML = "";
+
+        Object.entries(examTracks).forEach(([trackKey, trackInfo]) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `track-btn ${selectedTrack === trackKey ? 'active' : ''}`;
+            btn.onclick = () => selectTrack(trackKey);
+            btn.innerHTML = `
+                <div class="track-name">${escapeHtml(trackInfo.icon)} ${escapeHtml(trackInfo.label)}</div>
+                <div class="track-sub">${escapeHtml(trackInfo.subjects.map(s => subjectMeta[s].label).join(' • '))}</div>
+            `;
+            container.appendChild(btn);
+        });
+    }
+
+    function selectTrack(trackKey) {
+        selectedTrack = trackKey;
+        const allowedSubjects = examTracks[trackKey].subjects;
+        if (selectedSubjectFilter !== "all" && !allowedSubjects.includes(selectedSubjectFilter)) {
+            selectedSubjectFilter = "all";
+        }
+        renderTrackSelector();
+        renderSubjectPills();
+        renderDashboard();
+    }
+
+    function renderSubjectPills() {
+        const container = document.getElementById("subject-pills");
+        container.innerHTML = "";
+
+        const allowedSubjects = examTracks[selectedTrack].subjects;
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = `subject-pill ${selectedSubjectFilter === "all" ? 'active' : ''}`;
+        allBtn.textContent = "🌸 ทุกวิชาในสายนี้";
+        allBtn.onclick = () => {
+            selectedSubjectFilter = "all";
+            renderSubjectPills();
+            renderDashboard();
+        };
+        container.appendChild(allBtn);
+
+        allowedSubjects.forEach(subjKey => {
+            const meta = subjectMeta[subjKey];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `subject-pill ${selectedSubjectFilter === subjKey ? 'active' : ''}`;
+            btn.textContent = `${meta.icon} ${meta.label}`;
+            btn.onclick = () => {
+                selectedSubjectFilter = subjKey;
+                renderSubjectPills();
+                renderDashboard();
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    function getFilteredSubjectKeys() {
+        return Object.keys(quizData).filter(key => {
+            const pack = quizData[key];
+            const matchTrack = selectedTrack === "all" || (pack.tracks && pack.tracks.includes(selectedTrack));
+            const matchSubj = selectedSubjectFilter === "all" || pack.subject === selectedSubjectFilter;
+            return matchTrack && matchSubj;
+        });
+    }
+
+    function renderDashboard() {
+        const grid = document.getElementById("subjects-grid");
+        grid.innerHTML = "";
+
+        const trackInfo = examTracks[selectedTrack];
+        document.getElementById("stat-active-track").innerText = trackInfo.shortLabel;
+
+        // อัปเดต Mock Banner ตามสายการเรียน
+        const mockTrackName = selectedTrack === "all" ? "สายวิทย์-คณิต (ครบ 5 วิชา)" : trackInfo.label;
+        const mockSubjectsList = trackInfo.subjects.map(s => `${subjectMeta[s].icon} ${subjectMeta[s].label}`).join(" / ");
+        document.getElementById("mock-banner-title").innerText = `🔥 TU MOCK EXAM — ${mockTrackName}`;
+        document.getElementById("mock-banner-desc").innerText = `จำลองสนามสอบจริง สุ่มคละวิชา: ${mockSubjectsList} พร้อมจับเวลา แถบเลขข้อ ปักธง และวิเคราะห์คะแนนแยกวิชา`;
+
+        const filteredKeys = getFilteredSubjectKeys();
+        let totalQuestionsCount = 0;
+
+        filteredKeys.forEach(key => {
+            const pack = quizData[key];
+            const qCount = pack.questions.length;
+            totalQuestionsCount += qCount;
+            const sMeta = subjectMeta[pack.subject] || { label: pack.subject, icon: "📘" };
+            const trackBadges = (pack.tracks || [])
+                .map(t => `<span class="track-mini-tag">${escapeHtml(examTracks[t]?.shortLabel || t)}</span>`)
+                .join("");
+
+            const card = document.createElement("div");
+            card.className = "subject-card";
+            card.innerHTML = `
+                <div>
+                    <div class="card-top-badges">
+                        <div class="subject-icon">${escapeHtml(pack.icon)}</div>
+                        <span class="subject-tag">${escapeHtml(sMeta.icon)} ${escapeHtml(sMeta.label)}</span>
+                    </div>
+                    <div class="subject-title">${escapeHtml(pack.title)}</div>
+                    <div class="subject-desc">${escapeHtml(pack.desc)}</div>
+                    <div class="track-tags-row">${trackBadges}</div>
+                </div>
+                <div>
+                    <div class="subject-meta">
+                        <span>🎯 ${qCount} ข้อ</span>
+                        <span>⏱️ แนะนำ ${pack.recommendedMinutes || 20} นาที</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-start" onclick="startQuiz('${escapeHtml(key)}', 'exam')">📝 จำลองสอบ</button>
+                        <button class="btn-start practice" onclick="startQuiz('${escapeHtml(key)}', 'practice')">💡 ฝึกทำเฉลยไว</button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        document.getElementById("total-subjects").innerText = filteredKeys.length;
+        document.getElementById("total-questions").innerText = totalQuestionsCount;
+    }
+
+    // =========================================================================
+    // START SINGLE STAGE OR MULTI-SUBJECT TU MOCK EXAM
+    // =========================================================================
+    function requirePlayerName() {
+        const nameInput = document.getElementById("student-name");
+        const studentName = nameInput.value.trim();
+        if (!studentName) {
+            alert("กรุณากรอกชื่อผู้เข้าสอบ (CANDIDATE NAME) ก่อนเริ่มทำข้อสอบครับ!");
+            nameInput.focus();
+            return null;
+        }
+        sessionStorage.setItem('tu_student_name', studentName);
+        return studentName;
+    }
+
+    function startQuiz(subjectKey, modeOverride) {
+        if (!requirePlayerName()) return;
+
+        const pack = quizData[subjectKey];
+        const mode = modeOverride || document.getElementById("quiz-mode-select").value;
+        const limitVal = document.getElementById("question-limit-select").value;
+
+        let selectedQuestions = shuffleArray(pack.questions).map(qObj => ({
+            ...qObj,
+            subject: pack.subject,
+            subjectLabel: subjectMeta[pack.subject]?.label || pack.subject
+        }));
+
+        if (limitVal !== "ALL") {
+            selectedQuestions = selectedQuestions.slice(0, parseInt(limitVal, 10));
+        }
+
+        const recommendedSec = Math.round(((pack.recommendedMinutes || 20) * 60) * (selectedQuestions.length / pack.questions.length));
+
+        activeSession = {
+            type: 'single',
+            subjectKey: subjectKey,
+            mode: mode,
+            title: `${pack.icon} ${pack.title}`,
+            categoryForSheet: `${pack.title}${mode === 'practice' ? ' [Practice]' : ''}`,
+            recommendedSeconds: Math.max(300, recommendedSec),
+            trackLabel: examTracks[selectedTrack].shortLabel
+        };
+
+        launchQuizSession(selectedQuestions);
+    }
+
+    function startMockExam() {
+        if (!requirePlayerName()) return;
+
+        const mockTrackKey = selectedTrack === "all" ? "sci-math" : selectedTrack;
+        const trackInfo = examTracks[mockTrackKey];
+        const mockSize = parseInt(document.getElementById("mock-size-select").value, 10);
+
+        // รวบรวมข้อสอบแยกตามแต่ละวิชาในสายการเรียนเพื่อให้สัดส่วนกระจายครบทุกวิชา
+        const poolsBySubject = {};
+        trackInfo.subjects.forEach(s => { poolsBySubject[s] = []; });
+
+        Object.values(quizData).forEach(pack => {
+            if (trackInfo.subjects.includes(pack.subject)) {
+                pack.questions.forEach(qObj => {
+                    poolsBySubject[pack.subject].push({
+                        ...qObj,
+                        subject: pack.subject,
+                        subjectLabel: subjectMeta[pack.subject]?.label || pack.subject
+                    });
+                });
+            }
+        });
+
+        const subjectsList = trackInfo.subjects;
+        const basePerSubj = Math.floor(mockSize / subjectsList.length);
+        let remainder = mockSize % subjectsList.length;
+
+        let picked = [];
+        subjectsList.forEach(s => {
+            const shuffledPool = shuffleArray(poolsBySubject[s]);
+            const quota = basePerSubj + (remainder > 0 ? 1 : 0);
+            if (remainder > 0) remainder--;
+            picked.push(...shuffledPool.slice(0, quota));
+        });
+
+        // จัดเรียงตามกลุ่มวิชาเหมือนข้อสอบจริง หรือสุ่มในแต่ละวิชาแล้วต่อกันเป็นชุดวิชา
+        const mockTimeMinutes = mockSize === 20 ? 20 : (mockSize === 30 ? 35 : 60);
+
+        activeSession = {
+            type: 'mock',
+            mockTrackKey: mockTrackKey,
+            mockSize: mockSize,
+            mode: 'exam',
+            title: `🔥 TU MOCK EXAM (${trackInfo.shortLabel} • ${picked.length} ข้อ)`,
+            categoryForSheet: `TU Mock Exam [${trackInfo.shortLabel}] (${picked.length} ข้อ)`,
+            recommendedSeconds: mockTimeMinutes * 60,
+            trackLabel: trackInfo.shortLabel
+        };
+
+        launchQuizSession(picked);
+    }
+
+    function retryCurrentStage() {
+        if (!activeSession) return;
+        if (activeSession.type === 'mock') {
+            startMockExam();
+        } else {
+            startQuiz(activeSession.subjectKey, activeSession.mode);
+        }
+    }
+
+    function launchQuizSession(questionsList) {
+        isQuizSubmitted = false;
+        flaggedSet = new Set();
+        checkedPracticeSet = new Set();
+        navigatorFilter = "all";
+        canvasPenColors = {};
+
+        currentShuffledQuestions = questionsList.map(qObj => {
+            const keepOrder = hasOrderDependentOption(qObj.options);
+            return {
+                ...qObj,
+                shuffledOptions: keepOrder ? [...qObj.options] : shuffleArray(qObj.options)
+            };
+        });
+
+        // อัปเดต Top Bar
+        document.getElementById("current-quiz-title").innerText = activeSession.title;
+        const modePill = document.getElementById("current-mode-pill");
+        if (activeSession.mode === "practice") {
+            modePill.className = "mode-pill practice";
+            modePill.innerText = "💡 PRACTICE MODE (เฉลยทีละข้อ)";
+            document.getElementById("submit-btn").innerText = "📊 สรุปคะแนนรวม & บันทึกสถิติ";
+        } else {
+            modePill.className = "mode-pill";
+            modePill.innerText = activeSession.type === "mock" ? "🔥 TU MOCK EXAM (จำลองสอบจริง)" : "📝 EXAM MODE (จำลองสอบ)";
+            document.getElementById("submit-btn").innerText = "⚔️ ส่งข้อสอบ & วิเคราะห์คะแนน";
+        }
+
+        document.getElementById("result-box").style.display = "none";
+        document.getElementById("save-status").style.display = "none";
+        document.getElementById("submit-btn").style.display = "block";
+
+        renderQuestionCards();
+        renderNavigator();
+
+        document.getElementById("dashboard-page").classList.remove("active-page");
+        document.getElementById("quiz-page").classList.add("active-page");
+
+        updateProgress();
+        setupTimer();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // RENDER QUESTION CARDS & QUESTION NAVIGATOR
+    // =========================================================================
+    function renderQuestionCards() {
+        const container = document.getElementById("quiz-container");
+        container.innerHTML = "";
+        const optionPrefixes = ["ก", "ข", "ค", "ง"];
+
+        currentShuffledQuestions.forEach((qObj, index) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.id = `q-card-${index}`;
+
+            const sMeta = subjectMeta[qObj.subject] || { label: qObj.subjectLabel || "ทั่วไป", icon: "📘" };
+            const cleanQuestionText = qObj.q.replace(/^\d+\.\s+/, '');
+
+            let optionsHtml = "";
+            qObj.shuffledOptions.forEach((opt, optIndex) => {
+                const prefix = optionPrefixes[optIndex] || String(optIndex + 1);
+                const cleanOptText = opt.replace(/^[ก-ง]\.\s*/, '');
+                optionsHtml += `
+                    <label class="option-label">
+                        <input type="radio" name="q${index}" value="${optIndex}" onchange="onOptionSelect(${index})"> ${prefix}. ${escapeHtml(cleanOptText)}
+                    </label>
+                `;
+            });
+
+            const imageHtml = qObj.image
+                ? `<div class="question-image"><img src="${escapeHtml(qObj.image)}" alt="รูปประกอบคำถาม" style="max-width: 100%; height: auto; margin: 10px 0; border-radius: 6px; border: 2px solid var(--border-color);"></div>`
+                : '';
+
+            const practiceCheckHtml = activeSession.mode === "practice"
+                ? `<div class="practice-check-row">
+                       <button type="button" class="btn-check-single" id="btn-check-q${index}" onclick="checkSinglePracticeQuestion(${index})">✅ ตรวจเฉลยข้อนี้ทันที</button>
+                   </div>`
+                : '';
+
+            const canvasNoteHtml = `
+                <div class="scratchpad-box" style="margin-top: 12px;">
+                    <details>
+                        <summary style="cursor: pointer; font-size: 0.9rem; color: var(--pixel-yellow); font-weight: bold; margin-bottom: 8px;">✏️ เปิดกระดานทดเลข / วาดรูป (Scratchpad)</summary>
+                        <div style="width: 100%;">
+                            <canvas id="canvas-q${index}" width="640" height="220" style="border: 2px dashed var(--border-color); background: #fffdfd; border-radius: 6px; width: 100%; touch-action: none; cursor: crosshair;"></canvas>
+                            <div class="scratchpad-toolbar">
+                                <div class="pen-colors">
+                                    <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: bold;">สีปากกา:</span>
+                                    <button type="button" class="pen-color-btn" style="background:#0056b3;" title="น้ำเงิน" onclick="setCanvasColor(${index}, '#0056b3')"></button>
+                                    <button type="button" class="pen-color-btn" style="background:#d61f69;" title="ชมพูเตรียมอุดมฯ" onclick="setCanvasColor(${index}, '#d61f69')"></button>
+                                    <button type="button" class="pen-color-btn" style="background:#111827;" title="ดำ" onclick="setCanvasColor(${index}, '#111827')"></button>
+                                </div>
+                                <button type="button" onclick="clearCanvas(${index})" style="padding: 5px 12px; font-size: 0.84rem; background: #dc2626; color: #fff; border: 2px solid #000; cursor: pointer; font-family: 'Chakra Petch', sans-serif; font-weight: bold;">🗑️ ล้างกระดาน</button>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            `;
+
+            card.innerHTML = `
+                <div class="question-meta-row">
+                    <div class="q-badges">
+                        <span class="q-subject-badge">${escapeHtml(sMeta.icon)} ${escapeHtml(sMeta.label)}</span>
+                        ${qObj.topic ? `<span class="q-topic-badge"># ${escapeHtml(qObj.topic)}</span>` : ''}
+                    </div>
+                    <button type="button" class="btn-flag" id="flag-btn-${index}" onclick="toggleFlag(${index})">🚩 ปักธงไม่มั่นใจ</button>
+                </div>
+                <div class="question-title">Q${index + 1}: ${escapeHtml(cleanQuestionText)}</div>
+                ${imageHtml}
+                <div class="options-group">${optionsHtml}</div>
+                ${practiceCheckHtml}
+                ${canvasNoteHtml}
+                <div class="explanation" id="exp${index}"></div>
+            `;
+
+            container.appendChild(card);
+            setTimeout(() => initCanvas(`canvas-q${index}`, index), 50);
+        });
+    }
+
+    function onOptionSelect(index) {
+        updateProgress();
+        updateNavigatorButton(index);
+    }
+
+    function toggleFlag(index) {
+        const card = document.getElementById(`q-card-${index}`);
+        const flagBtn = document.getElementById(`flag-btn-${index}`);
+        if (flaggedSet.has(index)) {
+            flaggedSet.delete(index);
+            card.classList.remove("flagged-card");
+            flagBtn.classList.remove("active");
+            flagBtn.innerText = "🚩 ปักธงไม่มั่นใจ";
+        } else {
+            flaggedSet.add(index);
+            card.classList.add("flagged-card");
+            flagBtn.classList.add("active");
+            flagBtn.innerText = "🚩 ปักธงไว้แล้ว";
+        }
+        document.getElementById("flag-count").innerText = flaggedSet.size;
+        updateNavigatorButton(index);
+        if (navigatorFilter === "flagged") {
+            applyNavigatorFilter();
+        }
+    }
+
+    function renderNavigator() {
+        const navGrid = document.getElementById("navigator-grid");
+        navGrid.innerHTML = "";
+        document.getElementById("flag-count").innerText = flaggedSet.size;
+
+        currentShuffledQuestions.forEach((_, index) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "nav-num-btn";
+            btn.id = `nav-btn-${index}`;
+            btn.textContent = String(index + 1);
+            btn.onclick = () => jumpToQuestion(index);
+            navGrid.appendChild(btn);
+        });
+
+        setNavigatorFilter("all");
+    }
+
+    function updateNavigatorButton(index, gradeResult) {
+        const btn = document.getElementById(`nav-btn-${index}`);
+        if (!btn) return;
+
+        const isAnswered = !!document.querySelector(`input[name="q${index}"]:checked`);
+        const isFlagged = flaggedSet.has(index);
+
+        btn.classList.toggle("answered", isAnswered && !gradeResult);
+        btn.classList.toggle("flagged", isFlagged);
+
+        if (gradeResult === "correct") {
+            btn.classList.remove("answered", "graded-wrong");
+            btn.classList.add("graded-correct");
+        } else if (gradeResult === "wrong") {
+            btn.classList.remove("answered", "graded-correct");
+            btn.classList.add("graded-wrong");
+        }
+
+        if (navigatorFilter !== "all") {
+            applyNavigatorFilter();
+        }
+    }
+
+    function setNavigatorFilter(filter) {
+        navigatorFilter = filter;
+        document.getElementById("nav-filter-all").classList.toggle("active", filter === "all");
+        document.getElementById("nav-filter-unanswered").classList.toggle("active", filter === "unanswered");
+        document.getElementById("nav-filter-flagged").classList.toggle("active", filter === "flagged");
+        applyNavigatorFilter();
+    }
+
+    function applyNavigatorFilter() {
+        currentShuffledQuestions.forEach((_, index) => {
+            const btn = document.getElementById(`nav-btn-${index}`);
+            if (!btn) return;
+            const isAnswered = !!document.querySelector(`input[name="q${index}"]:checked`);
+            const isFlagged = flaggedSet.has(index);
+
+            let visible = true;
+            if (navigatorFilter === "unanswered") visible = !isAnswered;
+            else if (navigatorFilter === "flagged") visible = isFlagged;
+
+            btn.style.display = visible ? "inline-flex" : "none";
+            btn.style.alignItems = "center";
+            btn.style.justifyContent = "center";
+        });
+    }
+
+    function jumpToQuestion(index) {
+        const card = document.getElementById(`q-card-${index}`);
+        if (!card) return;
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.classList.remove("highlight-jump");
+        void card.offsetWidth;
+        card.classList.add("highlight-jump");
+    }
+
+    // =========================================================================
+    // PRACTICE MODE: INSTANT SINGLE-QUESTION CHECK
+    // =========================================================================
+    function gradeQuestionElement(index) {
+        const qObj = currentShuffledQuestions[index];
+        const optionPrefixes = ["ก", "ข", "ค", "ง"];
+        const radios = document.querySelectorAll(`input[name="q${index}"]`);
+        radios.forEach(radio => { radio.disabled = true; });
+
+        const singleBtn = document.getElementById(`btn-check-q${index}`);
+        if (singleBtn) singleBtn.disabled = true;
+
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const expDiv = document.getElementById(`exp${index}`);
+        expDiv.style.display = "block";
+
+        const cleanCorrectAns = qObj.ans.replace(/^[ก-ง]\.\s*/, '');
+        const correctOptIndex = qObj.shuffledOptions.findIndex(
+            opt => opt.replace(/^[ก-ง]\.\s*/, '') === cleanCorrectAns
+        );
+        const correctPrefix = correctOptIndex >= 0 ? `${optionPrefixes[correctOptIndex] || (correctOptIndex + 1)}. ` : '';
+        const safeCorrectDisplay = `${correctPrefix}${escapeHtml(cleanCorrectAns)}`;
+        const safeExplain = escapeHtml(qObj.explain || '');
+
+        let isCorrect = false;
+        if (selected) {
+            const selectedIndex = parseInt(selected.value, 10);
+            const selectedOptRaw = qObj.shuffledOptions[selectedIndex] || '';
+            const selectedCleanText = selectedOptRaw.replace(/^[ก-ง]\.\s*/, '');
+
+            if (selectedCleanText === cleanCorrectAns) {
+                isCorrect = true;
+                expDiv.className = "explanation correct-ans";
+                expDiv.innerHTML = `<div class="exp-header">✓ ถูกต้อง! (CORRECT)</div>${safeExplain}`;
+            } else {
+                expDiv.className = "explanation wrong-ans";
+                expDiv.innerHTML = `<div class="exp-header">✗ ผิด! เฉลยที่ถูกคือ: ${safeCorrectDisplay}</div>${safeExplain}`;
+            }
+        } else {
+            expDiv.className = "explanation wrong-ans";
+            expDiv.innerHTML = `<div class="exp-header">✗ ยังไม่ได้ตอบ! เฉลยที่ถูกคือ: ${safeCorrectDisplay}</div>${safeExplain}`;
+        }
+
+        updateNavigatorButton(index, isCorrect ? "correct" : "wrong");
+        return isCorrect;
+    }
+
+    function checkSinglePracticeQuestion(index) {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (!selected) {
+            alert("กรุณาเลือกคำตอบสำหรับข้อนี้ก่อนกดตรวจเฉลยครับ!");
+            return;
+        }
+        checkedPracticeSet.add(index);
+        gradeQuestionElement(index);
+    }
+
+    // =========================================================================
+    // TIMER LOGIC
+    // =========================================================================
+    function setupTimer() {
+        clearInterval(timerInterval);
+        isTimeUp = false;
+
+        const timerSetting = document.getElementById("timer-select").value;
+        const timerBox = document.getElementById("timer-box");
+        timerBox.classList.remove("timer-warning");
+
+        // ใน Practice Mode หากไม่ได้เลือกจับเวลาชัดเจน (AUTO) จะไม่จับเวลาเพื่อเน้นฝึกความเข้าใจ
+        if (timerSetting === "0" || (activeSession.mode === "practice" && timerSetting === "AUTO")) {
+            timerBox.style.display = "none";
+            return;
+        }
+
+        timerBox.style.display = "flex";
+
+        if (activeSession.type === "mock" || timerSetting === "AUTO") {
+            timeRemaining = activeSession.recommendedSeconds;
+            document.getElementById("timer-label").innerText = "EXAM TIME:";
+        } else {
+            const val = parseInt(timerSetting, 10);
+            if (val === 60 || val === 90) {
+                timeRemaining = val * currentShuffledQuestions.length;
+                document.getElementById("timer-label").innerText = "TIME LEFT:";
+            } else {
+                timeRemaining = val;
+                document.getElementById("timer-label").innerText = "STAGE TIME:";
+            }
+        }
+
+        updateTimerDisplay();
+
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            updateTimerDisplay();
+
+            if (timeRemaining <= 60) {
+                timerBox.classList.add("timer-warning");
+            }
+
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                isTimeUp = true;
+                alert("⏰ หมดเวลาทำข้อสอบ! ระบบจะส่งคำตอบและวิเคราะห์ผลคะแนนให้อัตโนมัติ");
+                checkQuiz();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(Math.max(0, timeRemaining) / 60);
+        const seconds = Math.max(0, timeRemaining) % 60;
+        document.getElementById("time-remaining").innerText =
+            `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function exitStage() {
+        if (!isQuizSubmitted && currentShuffledQuestions.length > 0) {
+            const confirmExit = confirm("ยังไม่ได้ส่งข้อสอบ ต้องการออกกลับหน้าหลักหรือไม่?");
+            if (!confirmExit) return;
+        }
+        clearInterval(timerInterval);
+        showDashboard();
+    }
+
+    // =========================================================================
+    // SUBMIT & SUBJECT/TOPIC ANALYTICS
+    // =========================================================================
+    function handleSubmitClick() {
+        let unansweredCount = 0;
+        currentShuffledQuestions.forEach((_, index) => {
+            if (!document.querySelector(`input[name="q${index}"]:checked`)) {
+                unansweredCount++;
+            }
+        });
+
+        if (unansweredCount > 0 || flaggedSet.size > 0) {
+            const msgParts = [];
+            if (unansweredCount > 0) msgParts.push(`ยังไม่ได้ทำ ${unansweredCount} ข้อ`);
+            if (flaggedSet.size > 0) msgParts.push(`ปักธงไม่มั่นใจไว้ ${flaggedSet.size} ข้อ`);
+            const ok = confirm(`⚠️ คุณ${msgParts.join(" และ ")}\nต้องการส่งข้อสอบเลยหรือไม่?`);
+            if (!ok) return;
+        }
+        checkQuiz();
+    }
+
+    function checkQuiz() {
+        if (isQuizSubmitted) return;
+        isQuizSubmitted = true;
+        clearInterval(timerInterval);
+
+        let score = 0;
+        const total = currentShuffledQuestions.length;
+        let wrongCount = 0;
+
+        // วิเคราะห์แยกรายวิชา และแยกหัวข้อ
+        const subjectStats = {};
+        const wrongTopics = {};
+
+        currentShuffledQuestions.forEach((qObj, index) => {
+            const isCorrect = gradeQuestionElement(index);
+            const subjKey = qObj.subject || "general";
+            const subjName = subjectMeta[subjKey]?.label || qObj.subjectLabel || "ทั่วไป";
+            const subjIcon = subjectMeta[subjKey]?.icon || "📘";
+
+            if (!subjectStats[subjKey]) {
+                subjectStats[subjKey] = { key: subjKey, label: subjName, icon: subjIcon, correct: 0, total: 0 };
+            }
+            subjectStats[subjKey].total++;
+
+            if (isCorrect) {
+                score++;
+                subjectStats[subjKey].correct++;
+            } else {
+                wrongCount++;
+                const topicName = qObj.topic || subjName;
+                const topicKey = `${subjName}: ${topicName}`;
+                wrongTopics[topicKey] = (wrongTopics[topicKey] || 0) + 1;
+            }
+        });
+
+        const percentage = total > 0 ? (score / total) * 100 : 0;
+
+        const resultBox = document.getElementById("result-box");
+        const resultScore = document.getElementById("result-score");
+        const resultText = document.getElementById("result-text");
+        const analyticsContainer = document.getElementById("analytics-container");
+
+        resultBox.style.display = "block";
+        document.getElementById("submit-btn").style.display = "none";
+        resultScore.innerText = `${score}/${total} (${percentage.toFixed(0)}%)`;
+
+        if (percentage >= 85) {
+            confetti({
+                particleCount: 140,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#ff4d94', '#ffd166', '#ffffff', '#4ade80'],
+                shapes: ['square']
+            });
+            resultText.innerHTML = "🏆 RANK S — พิกัดติดตัวจริงเตรียมอุดมฯ! ยอดเยี่ยมมาก!";
+        } else if (percentage >= 70) {
+            confetti({
+                particleCount: 70,
+                spread: 60,
+                origin: { y: 0.6 },
+                colors: ['#ff4d94', '#ffd166']
+            });
+            resultText.innerHTML = "🌸 RANK A — เกณฑ์ลุ้นตัวจริง! เก็บรายละเอียดอีกนิดติดชัวร์!";
+        } else if (percentage >= 55) {
+            resultText.innerHTML = "⚡ RANK B — ใกล้เกณฑ์แล้ว เร่งเก็บจุดอ่อนด้านล่างต่อได้เลย!";
+        } else {
+            resultText.innerHTML = "📚 RANK C — เก็บพื้นฐานและทบทวนเฉลยแต่ละข้อแล้วลุยใหม่!";
+        }
+
+        // สร้างกราฟแท่งวิเคราะห์คะแนนแยกตามรายวิชา
+        const subjectList = Object.values(subjectStats);
+        let barsHtml = `<div style="font-weight:bold; color: var(--pixel-yellow); margin-bottom: 12px;">📊 วิเคราะห์ผลคะแนนแยกตามรายวิชา (SUBJECT BREAKDOWN)</div>`;
+
+        subjectList.forEach(st => {
+            const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+            const barColor = pct >= 80 ? '#4ade80' : (pct >= 55 ? '#ffd166' : '#ff5c77');
+            barsHtml += `
+                <div class="subject-bar-row">
+                    <div class="subject-bar-label">
+                        <span>${escapeHtml(st.icon)} ${escapeHtml(st.label)}</span>
+                        <span style="color:${barColor};">${st.correct}/${st.total} (${pct}%)</span>
+                    </div>
+                    <div class="subject-bar-track">
+                        <div class="subject-bar-fill" style="width:${pct}%; background:${barColor};"></div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // สรุปจุดอ่อนที่ควรทบทวน
+        const sortedWeak = Object.entries(wrongTopics).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        let weakHtml = "";
+        if (sortedWeak.length === 0) {
+            weakHtml = `<div class="weak-topics-box">✨ <b>ไม่มีจุดอ่อนในชุดนี้!</b> ตอบถูกครบทุกหัวข้อ พร้อมลุยชุดที่ยากขึ้นหรือ Full Mock Exam ได้เลย</div>`;
+        } else {
+            const weakItems = sortedWeak.map(([t, cnt]) => `• ${escapeHtml(t)} (พลาด ${cnt} ข้อ)`).join("<br>");
+            weakHtml = `
+                <div class="weak-topics-box">
+                    🎯 <b>หัวข้อที่ควรเร่งทบทวนเพิ่ม:</b><br>
+                    ${weakItems}
+                </div>
+            `;
+        }
+
+        analyticsContainer.innerHTML = `
+            <div style="margin-bottom: 14px; font-size: 0.96rem;">
+                • ความแม่นยำรวม: <b style="color:var(--pixel-green);">${percentage.toFixed(1)}%</b> (ถูก ${score} ข้อ / ผิด-ไม่ได้ทำ ${wrongCount} ข้อ)
+                ${isTimeUp ? '<br>• <span style="color:var(--pixel-red); font-weight:bold;">⏱️ สิ้นสุดการสอบเนื่องจากหมดเวลา</span>' : ''}
+            </div>
+            ${barsHtml}
+            ${weakHtml}
+            <div style="margin-top: 12px; font-size: 0.88rem; color: var(--text-muted);">
+                💡 เลื่อนขึ้นด้านบนหรือคลิกเลขข้อสีแดงใน Question Navigator เพื่ออ่านเฉลยละเอียดทีละข้อ
+            </div>
+        `;
+
+        // ส่งข้อมูลขึ้น Google Sheets ใหม่ (บันทึกทั้งชีตหลัก + ชีตวิเคราะห์รายวิชา)
+        const userName = document.getElementById("student-name").value.trim() || "TU CANDIDATE";
+        const breakdownSummary = subjectList.map(st => `${st.label} ${st.correct}/${st.total}`).join(" | ");
+        const subjectDetails = subjectList.map(st => ({
+            subject: st.label,
+            correct: st.correct,
+            total: st.total
+        }));
+        sendQuizResult(userName, activeSession.categoryForSheet, score, total, {
+            track: activeSession.trackLabel,
+            mode: activeSession.mode,
+            breakdown: breakdownSummary,
+            subjectDetails: subjectDetails
+        });
+
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+        const total = currentShuffledQuestions.length;
+        if (!total) return;
+
+        let answeredCount = 0;
+        currentShuffledQuestions.forEach((_, index) => {
+            if (document.querySelector(`input[name="q${index}"]:checked`)) {
+                answeredCount++;
+            }
+        });
+
+        const percent = (answeredCount / total) * 100;
+        document.getElementById("progress-bar").style.width = percent + "%";
+        document.getElementById("answered-counter").innerText = `ทำแล้ว ${answeredCount}/${total}`;
+    }
+
+    function showDashboard() {
+        document.getElementById("quiz-page").classList.remove("active-page");
+        document.getElementById("dashboard-page").classList.add("active-page");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // GOOGLE SHEETS LEADERBOARD & PERSONAL PROGRESS ANALYTICS
+    // =========================================================================
+    function sendQuizResult(userName, categoryName, score, total, extraMeta) {
+        const statusBox = document.getElementById("save-status");
+        statusBox.style.display = "block";
+
+        if (!isGoogleSheetConfigured()) {
+            statusBox.style.backgroundColor = "var(--nav-bg)";
+            statusBox.style.color = "var(--pixel-yellow)";
+            statusBox.innerText = "⚙️ ยังไม่ได้เชื่อมต่อ Google Sheet ใหม่ — นำ URL เว็บแอปจาก google-apps-script.gs มาวางที่ GOOGLE_SCRIPT_URL ใน index.html เพื่อเปิดระบบบันทึกสถิติ";
+            return;
+        }
+
+        statusBox.style.backgroundColor = "var(--nav-bg)";
+        statusBox.style.color = "var(--pixel-yellow)";
+        statusBox.innerText = "⏳ กำลังบันทึกคะแนนและสถิติรายวิชาขึ้น Google Sheets...";
+
+        const payload = {
+            name: userName,
+            category: categoryName,
+            score: score,
+            total: total,
+            track: extraMeta?.track || "",
+            mode: extraMeta?.mode || "exam",
+            breakdown: extraMeta?.breakdown || "",
+            subjectDetails: extraMeta?.subjectDetails || []
+        };
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.status === "success") {
+                statusBox.style.backgroundColor = "rgba(74, 222, 128, 0.18)";
+                statusBox.style.color = "var(--pixel-green)";
+                statusBox.innerText = "✅ บันทึกผลคะแนนและสถิติรายวิชาขึ้น Google Sheets ใหม่เรียบร้อยแล้ว!";
+                loadLeaderboard();
+            } else {
+                throw new Error(result.message || "ERROR");
+            }
+        })
+        .catch(error => {
+            console.error('Error recording result:', error);
+            statusBox.style.backgroundColor = "rgba(255, 92, 119, 0.18)";
+            statusBox.style.color = "var(--pixel-red)";
+            statusBox.innerText = "❌ ไม่สามารถเชื่อมต่อ Google Sheets ได้ในขณะนี้";
+        });
+    }
+
+    function loadLeaderboard() {
+        const tbody = document.getElementById("leaderboard-body");
+
+        if (!isGoogleSheetConfigured()) {
+            rawLeaderboardData = [];
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px; color: var(--pixel-yellow);">⚙️ รอเชื่อมต่อ Google Sheet ใหม่ — นำโค้ดใน <b>google-apps-script.gs</b> ไป Deploy เป็น Web App แล้ววาง URL ที่ <code>GOOGLE_SCRIPT_URL</code> ใน index.html</td></tr>`;
+            renderPersonalStats();
+            return;
+        }
+
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px; color: var(--text-muted);">⏳ กำลังโหลดข้อมูลจาก Google Sheets...</td></tr>`;
+
+        fetch(GOOGLE_SCRIPT_URL)
+            .then(response => response.json())
+            .then(data => {
+                rawLeaderboardData = Array.isArray(data) ? data : [];
+                updateCategoryDropdown();
+                renderLeaderboardTable();
+                renderPersonalStats();
+            })
+            .catch(error => {
+                console.error("Error loading leaderboard:", error);
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 15px; color: var(--pixel-red);">❌ โหลดข้อมูลจาก Google Sheets ไม่สำเร็จ</td></tr>`;
+                renderPersonalStats();
+            });
+    }
+
+    function switchStatsTab(tab) {
+        activeStatsTab = tab;
+        document.getElementById("tab-hall-btn").classList.toggle("active", tab === "hall");
+        document.getElementById("tab-personal-btn").classList.toggle("active", tab === "personal");
+        document.getElementById("panel-hall").style.display = tab === "hall" ? "block" : "none";
+        document.getElementById("panel-personal").style.display = tab === "personal" ? "block" : "none";
+        document.getElementById("leaderboard-filter").style.display = tab === "hall" ? "inline-block" : "none";
+
+        if (tab === "personal") {
+            renderPersonalStats();
+        }
+    }
+
+    function normalizePercentNumber(item) {
+        const raw = item.percent;
+        if (typeof raw === "string" && raw.trim().endsWith("%")) {
+            const parsed = parseFloat(raw);
+            return Number.isNaN(parsed) ? 0 : parsed;
+        }
+        const num = Number(raw);
+        if (!Number.isNaN(num)) {
+            return num <= 1 && num > 0 ? num * 100 : num;
+        }
+        if (item.total > 0) {
+            return (Number(item.score) / Number(item.total)) * 100;
+        }
+        return 0;
+    }
+
+    function updateCategoryDropdown() {
+        const filterSelect = document.getElementById("leaderboard-filter");
+        const currentValue = filterSelect.value;
+        const categories = [...new Set(rawLeaderboardData.map(item => item.category).filter(Boolean))];
+
+        filterSelect.innerHTML = "";
+        const allOption = document.createElement("option");
+        allOption.value = "ALL";
+        allOption.textContent = "🌐 ALL STAGES";
+        filterSelect.appendChild(allOption);
+
+        categories.forEach(cat => {
+            const option = document.createElement("option");
+            option.value = cat;
+            option.textContent = `🌸 ${cat}`;
+            filterSelect.appendChild(option);
+        });
+
+        filterSelect.value = categories.includes(currentValue) ? currentValue : "ALL";
+    }
+
+    function renderLeaderboardTable() {
+        const tbody = document.getElementById("leaderboard-body");
+        const selectedCategory = document.getElementById("leaderboard-filter").value;
+
+        let filteredData = rawLeaderboardData;
+        if (selectedCategory !== "ALL") {
+            filteredData = rawLeaderboardData.filter(item => item.category === selectedCategory);
+        }
+
+        const topTenData = filteredData.slice(0, 10);
+
+        if (topTenData.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px;">ยังไม่มีประวัติคะแนนในหมวดนี้</td></tr>`;
+            return;
+        }
+
+        let html = "";
+        topTenData.forEach((item, index) => {
+            let badge = index + 1;
+            if (index === 0) badge = "🥇 1ST";
+            else if (index === 1) badge = "🥈 2ND";
+            else if (index === 2) badge = "🥉 3RD";
+
+            const pct = Math.round(normalizePercentNumber(item));
+            const trackMeta = item.track ? `<div style="font-size: 0.76rem; color: var(--pixel-yellow); margin-top: 2px;">🌸 ${escapeHtml(item.track)}${item.mode === 'practice' ? ' • Practice' : ''}</div>` : '';
+
+            html += `
+                <tr>
+                    <td style="font-weight: bold; color: var(--pixel-yellow); font-family: 'Press Start 2P', monospace; font-size: 0.78rem;">${badge}</td>
+                    <td style="font-weight: bold;">${escapeHtml(item.name)}</td>
+                    <td style="color: var(--text-muted); font-size: 0.88rem;">${escapeHtml(item.category)}${trackMeta}</td>
+                    <td style="text-align: center; font-weight: bold; font-family: 'Press Start 2P', monospace; font-size: 0.78rem;">${escapeHtml(item.score)}/${escapeHtml(item.total)}</td>
+                    <td style="text-align: right; color: var(--pixel-green); font-weight: bold; font-family: 'Press Start 2P', monospace; font-size: 0.78rem;">${pct}%</td>
+                </tr>
+            `;
+        });
+
+        tbody.innerHTML = html;
+    }
+
+    function inferSubjectKeyFromCategory(category) {
+        const text = String(category || "");
+        if (/TU Mock Exam/i.test(text)) return "mock";
+        if (/คณิต/i.test(text)) return "math";
+        if (/วิทย์|ฟิสิกส์|เคมี|ชีว/i.test(text)) return "science";
+        if (/อังกฤษ|English|Vocab|Grammar/i.test(text)) return "english";
+        if (/ภาษาไทย/i.test(text)) return "thai";
+        if (/สังคม|ประวัติศาสตร์|ภูมิศาสตร์/i.test(text)) return "social";
+        return "other";
+    }
+
+    function renderPersonalStats() {
+        const panel = document.getElementById("personal-stats-content");
+        const playerName = document.getElementById("student-name").value.trim();
+
+        if (!playerName) {
+            panel.innerHTML = `<div style="padding: 16px; text-align: center; color: var(--text-muted);">🕹️ กรุณากรอกชื่อในช่อง <b>CANDIDATE NAME</b> ด้านบน เพื่อดึงสถิติส่วนตัวของคุณจาก Google Sheets</div>`;
+            return;
+        }
+
+        const myRecords = rawLeaderboardData.filter(
+            item => String(item.name || "").trim().toLowerCase() === playerName.toLowerCase()
+        );
+
+        if (myRecords.length === 0) {
+            panel.innerHTML = `<div style="padding: 16px; text-align: center; color: var(--text-muted);">ยังไม่พบประวัติการสอบของ <b>${escapeHtml(playerName)}</b> บน Google Sheets — ลองเริ่มทำข้อสอบชุดแรกได้เลย!</div>`;
+            return;
+        }
+
+        const percents = myRecords.map(normalizePercentNumber);
+        const avgPct = percents.reduce((a, b) => a + b, 0) / percents.length;
+        const maxPct = Math.max(...percents);
+        const totalQuestionsDone = myRecords.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+
+        // จัดกลุ่มสถิติตามรายวิชาจากประวัติ Google Sheets
+        const subjGroups = {};
+        const groupLabels = {
+            mock: { label: "TU Mock Exam (รวมวิชา)", icon: "🔥" },
+            math: { label: "คณิตศาสตร์", icon: "📐" },
+            science: { label: "วิทยาศาสตร์", icon: "🧪" },
+            english: { label: "ภาษาอังกฤษ", icon: "🇬🇧" },
+            thai: { label: "ภาษาไทย", icon: "📖" },
+            social: { label: "สังคมศึกษา", icon: "🏛️" },
+            other: { label: "ชุดฝึกอื่นๆ", icon: "📘" }
+        };
+
+        myRecords.forEach(rec => {
+            const gKey = inferSubjectKeyFromCategory(rec.category);
+            if (!subjGroups[gKey]) subjGroups[gKey] = { sumPct: 0, count: 0 };
+            subjGroups[gKey].sumPct += normalizePercentNumber(rec);
+            subjGroups[gKey].count++;
+        });
+
+        let subjBarsHtml = "";
+        Object.entries(subjGroups).forEach(([gKey, info]) => {
+            const meta = groupLabels[gKey] || groupLabels.other;
+            const gAvg = Math.round(info.sumPct / info.count);
+            const barColor = gAvg >= 80 ? '#4ade80' : (gAvg >= 55 ? '#ffd166' : '#ff5c77');
+            subjBarsHtml += `
+                <div class="subject-bar-row">
+                    <div class="subject-bar-label">
+                        <span>${meta.icon} ${meta.label} (${info.count} ครั้ง)</span>
+                        <span style="color:${barColor};">เฉลี่ย ${gAvg}%</span>
+                    </div>
+                    <div class="subject-bar-track">
+                        <div class="subject-bar-fill" style="width:${gAvg}%; background:${barColor};"></div>
+                    </div>
+                </div>
+            `;
+        });
+
+        const recentRows = myRecords.slice(0, 8).map(rec => `
+            <tr>
+                <td style="font-weight:bold;">
+                    ${escapeHtml(rec.category)}
+                    ${rec.breakdown ? `<div style="font-size:0.78rem; color:var(--text-muted); font-weight:normal; margin-top:2px;">${escapeHtml(rec.breakdown)}</div>` : ''}
+                    ${rec.timestamp ? `<div style="font-size:0.74rem; color:var(--pixel-yellow); font-weight:normal;">🕒 ${escapeHtml(rec.timestamp)}</div>` : ''}
+                </td>
+                <td style="text-align:center; font-family:'Press Start 2P', monospace; font-size:0.75rem;">${escapeHtml(rec.score)}/${escapeHtml(rec.total)}</td>
+                <td style="text-align:right; color:var(--pixel-green); font-family:'Press Start 2P', monospace; font-size:0.75rem;">${Math.round(normalizePercentNumber(rec))}%</td>
+            </tr>
+        `).join("");
+
+        panel.innerHTML = `
+            <div style="margin-bottom: 12px; font-weight: bold; color: var(--pixel-yellow);">
+                👤 ข้อมูลพัฒนาการของ: ${escapeHtml(playerName)} (ซิงก์จาก Google Sheets)
+            </div>
+            <div class="personal-stats-grid">
+                <div class="personal-mini-card">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">จำนวนครั้งที่สอบ</div>
+                    <div class="personal-mini-val">${myRecords.length}</div>
+                </div>
+                <div class="personal-mini-card">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">คะแนนเฉลี่ยรวม</div>
+                    <div class="personal-mini-val" style="color: var(--pixel-yellow);">${avgPct.toFixed(0)}%</div>
+                </div>
+                <div class="personal-mini-card">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">คะแนนสูงสุด</div>
+                    <div class="personal-mini-val" style="color: var(--pixel-green);">${maxPct.toFixed(0)}%</div>
+                </div>
+                <div class="personal-mini-card">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">ทำโจทย์สะสม</div>
+                    <div class="personal-mini-val">${totalQuestionsDone}</div>
+                </div>
+            </div>
+            <div style="background: var(--card-bg); border: 2px dashed var(--border-color); padding: 14px; margin-bottom: 14px;">
+                <div style="font-weight:bold; color: var(--pixel-yellow); margin-bottom: 10px;">📈 ค่าเฉลี่ยแยกตามรายวิชา</div>
+                ${subjBarsHtml}
+            </div>
+            <div class="table-wrap">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>ชุดข้อสอบที่ทำ</th>
+                            <th style="text-align:center;">SCORE</th>
+                            <th style="text-align:right;">%</th>
+                        </tr>
+                    </thead>
+                    <tbody>${recentRows}</tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // CANVAS SCRATCHPAD (เมาส์ + จอสัมผัส/ปากกาสไตลัส)
+    // =========================================================================
+    function initCanvas(canvasId, index) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        canvasPenColors[index] = '#0056b3';
+
+        ctx.strokeStyle = canvasPenColors[index];
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        function getCoordinates(e) {
+            const rect = canvas.getBoundingClientRect();
+            if (!rect.width || !rect.height) return null;
+
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width),
+                y: (clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function startDrawing(e) {
+            if (e.touches) e.preventDefault();
+            const pos = getCoordinates(e);
+            if (!pos) return;
+            isDrawing = true;
+            ctx.strokeStyle = canvasPenColors[index] || '#0056b3';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            if (e.touches) e.preventDefault();
+            const pos = getCoordinates(e);
+            if (!pos) return;
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            ctx.beginPath();
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseleave', stopDrawing);
+
+        canvas.addEventListener('touchstart', startDrawing, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        canvas.addEventListener('touchend', stopDrawing);
+        canvas.addEventListener('touchcancel', stopDrawing);
+    }
+
+    function setCanvasColor(index, color) {
+        canvasPenColors[index] = color;
+    }
+
+    function clearCanvas(index) {
+        const canvas = document.getElementById(`canvas-q${index}`);
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+</script>
+
+</body>
+</html>
